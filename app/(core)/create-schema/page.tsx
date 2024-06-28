@@ -13,6 +13,7 @@ import ReactFlow, {
 
 import 'reactflow/dist/style.css';
 import Table from './Table';
+import Toolbar from './Toolbar';
 
 const initialNodes = [
   { id: '1', position: { x: 10, y: 10 }, data: { name: 'Posts' }, type:'table' },
@@ -56,7 +57,8 @@ function Flow() {
   const onConnect = useCallback((params:any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
   return (
-    <div className='h-screen w-screen'>
+    <div className='h-screen w-screen relative'>
+    <Toolbar/>
     <ReactFlow
       nodes={nodes}
       edges={edges}

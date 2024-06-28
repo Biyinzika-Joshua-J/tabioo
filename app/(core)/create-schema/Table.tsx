@@ -1,5 +1,7 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { NodeProps, Handle, Position } from 'reactflow'
+import AddFieldDialog from './AddFieldDialog'
 
 const rows = [
     { field: 'subscription_id', type: 'bigint' },
@@ -47,6 +49,7 @@ const Table = ({data:{name}} : NodeProps<{name:string}>) => {
                     }
                 </tbody>
             </table>
+            <AddFieldDialog/>
         </div>
     </div>
   )
