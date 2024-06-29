@@ -2,19 +2,45 @@ import { Button } from '@/components/ui/button';
 import React from 'react';
 import { NodeProps, Handle, Position } from 'reactflow';
 import AddFieldDialog from './AddFieldDialog';
-import { useAppSelector } from '@/lib/state/hooks';
+import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
+import {
+  updateTableName,
+  updateFieldName,
+  updateFieldType
+} from '@/lib/state/features/tablesSlice';
 import { ProviderState } from '@/lib/state/types';
+import InlineEditableInput from '@/components/inputs/InlineEditableInput';
+import Editable from '@/components/inputs/InlineEditableInput';
 
 const Table = ({
-  data: { name, rows }
-}: NodeProps<{ name: string; rows: { field: string; type: string }[] }>) => {
-  const state = useAppSelector<ProviderState>((state) => state.user);
-  // console.log(state);
+  data: { name, rows, id }
+}: NodeProps<{ name: string; rows: { field: string; type: string }[]; id: string }>) => {
+  const dispatch = useAppDispatch();
+  const tablesState = useAppSelector<ProviderState>((state) => state.tables);
+
+  const changeTableNameHandler = (id: string, newName: string) => {
+    const data = { id, newName };
+
+    dispatch(updateTableName({ newName, id }));
+  };
+  // console.log(tablesState) use it to check if the table data has been updated
+
+  const changeTableFieldNameHandler = () => {
+    // ...
+  };
+
+  const changeTableFieldTypeHandler = () => {
+    // ...
+  };
 
   return (
     <div className=" bg-white min-w-52">
       <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
-        <span className="font-bold">{name}</span>
+        <Editable
+          initialText={name}
+          saveFunc={(text: string) => changeTableNameHandler(id, text)}
+          textStyles={'font-bold cursor-text'}
+        />
       </div>
       <div className="">
         <table>

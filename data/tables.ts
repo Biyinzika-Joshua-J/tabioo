@@ -5,6 +5,7 @@ const initialNodes = [
     id: '1',
     position: { x: 10, y: 10 },
     data: {
+      id: '1',
       name: 'Posts',
       rows: [
         { field: 'posts_id', type: 'bigint' },
@@ -20,6 +21,7 @@ const initialNodes = [
     id: '2',
     position: { x: 400, y: 100 },
     data: {
+      id: '2',
       name: 'Comments',
       rows: [
         { field: 'comments_id', type: 'bigint' },
@@ -35,6 +37,7 @@ const initialNodes = [
     id: '3',
     position: { x: 850, y: 200 },
     data: {
+      id: '3',
       name: 'Users',
       rows: [
         { field: 'id', type: 'bigint' },

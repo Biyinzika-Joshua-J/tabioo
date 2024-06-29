@@ -1,7 +1,8 @@
 export type TableT = {
-  id: number;
+  id: string;
   position: { x: number; y: number };
   data: {
+    id: string;
     name: string;
     rows: { field: string; type: string }[];
   };
