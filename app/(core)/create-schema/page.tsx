@@ -5,6 +5,7 @@ import SchemaCanvas from './SchemaCanvas';
 import { useAppDispatch } from '@/lib/state/hooks';
 import { setTables } from '@/lib/state/features/tablesSlice';
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
+import { ReactFlowProvider } from 'reactflow';
 
 const SchemaCreatePage = () => {
   // will be fetching the data from the backend here
@@ -30,7 +31,9 @@ const SchemaCreatePage = () => {
 
   return (
     <div className="h-screen w-screen relative">
-      <SchemaCanvas tableEdges={tableEdges} />
+      <ReactFlowProvider>
+        <SchemaCanvas tableEdges={tableEdges} />
+      </ReactFlowProvider>
     </div>
   );
 };

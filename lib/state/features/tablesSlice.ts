@@ -52,10 +52,53 @@ const tablesSlice = createSlice({
       if (table) {
         table.data.rows.push(newRow);
       }
+    },
+
+    addTable: (
+      state,
+      action: PayloadAction<{ name: string; position: { x: number; y: number } }>
+    ) => {
+      const { name, position } = action.payload;
+      const newId = (state.tables.length + 1).toString();
+      const newTable: TableT = {
+        id: newId,
+        position: position,
+        data: {
+          id: newId,
+          name: name,
+          rows: [{ field: 'id', type: 'bigint' }]
+        },
+        type: 'table'
+      };
+      state.tables.push(newTable);
+    },
+
+    updateTablePosition: (
+      state,
+      action: PayloadAction<{ tableId: string; position: { x: number; y: number } }>
+    ) => {
+      const { tableId, position } = action.payload;
+
+      const table = state.tables.find((table) => table.id === tableId);
+      if (table) {
+        table.position = position;
+      }
+    },
+
+    deleteAllTables: (state) => {
+      state.tables = [];
     }
   }
 });
 
-export const { setTables, updateFieldName, updateFieldType, updateTableName, addRow } =
-  tablesSlice.actions;
+export const {
+  setTables,
+  updateFieldName,
+  updateFieldType,
+  updateTableName,
+  addRow,
+  addTable,
+  updateTablePosition,
+  deleteAllTables
+} = tablesSlice.actions;
 export default tablesSlice.reducer;

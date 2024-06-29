@@ -7,7 +7,8 @@ import {
   updateTableName,
   updateFieldName,
   updateFieldType,
-  addRow
+  addRow,
+  updateTablePosition
 } from '@/lib/state/features/tablesSlice';
 import { ProviderState } from '@/lib/state/types';
 import InlineEditableInput from '@/components/inputs/InlineEditableInput';
@@ -35,8 +36,14 @@ const Table = ({
     // ...
   };
 
+  const handleTableDrag = () => {};
+
   return (
-    <div className=" bg-white min-w-52">
+    <div
+      className=" bg-white min-w-52"
+      draggable
+      onDragStart={() => console.log('I have been draged')}
+    >
       <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
         <Editable
           initialText={name}
@@ -45,7 +52,7 @@ const Table = ({
         />
       </div>
       <div className="">
-        <table>
+        <table className="min-w-52 w-full">
           <Handle type="target" position={Position.Right} style={{ background: '#A9A9A9' }} />
           <thead className="border-black border-[1px]">
             <tr>
@@ -53,10 +60,10 @@ const Table = ({
               <th>Type</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="w-full">
             {rows.map((row, idx) => (
-              <tr className="border-black border-[1px]" key={`key-${idx}`}>
-                <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px]">
+              <tr className="border-black border-[1px]" key={`key-${idx} w-full`}>
+                <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px] ">
                   <Editable
                     initialText={row.field}
                     saveFunc={(text: string) => changeTableFieldNameHandler(idx, text)}
@@ -69,19 +76,13 @@ const Table = ({
                     style={{ display: 'block', background: '#A9A9A9' }}
                   />
                 </td>
-                <td className="px-4 font-medium">{row.type}</td>
+                <td className="px-4 font-medium ">{row.type}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <Button
-          onClick={() => {
-            addRowToTable('2', { field: 'Huh', type: 'String' });
-          }}
-        >
-          Add row test
-        </Button>
-        <AddFieldDialog />
+
+        <AddFieldDialog tableId={id} />
       </div>
     </div>
   );

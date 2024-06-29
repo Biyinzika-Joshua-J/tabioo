@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import ReactFlow, {
   MiniMap,
   Controls,
@@ -9,14 +9,16 @@ import ReactFlow, {
   addEdge,
   BackgroundVariant,
   MarkerType,
-  Node
+  Node,
+  useReactFlow,
+  ReactFlowProvider
 } from 'reactflow';
 
 import 'reactflow/dist/style.css';
 import Table from './Table';
 import Toolbar from './Toolbar';
-import { useAppSelector } from '@/lib/state/hooks';
-import { setTables } from '@/lib/state/features/tablesSlice';
+import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
+import { setTables, updateTablePosition } from '@/lib/state/features/tablesSlice';
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ProviderState } from '@/lib/state/types';
 
@@ -38,6 +40,15 @@ function SchemaCanvas({ tableEdges }: Props) {
   const [nodes, setNodes, onNodesChange] = useNodesState(tables);
   const [edges, setEdges, onEdgesChange] = useEdgesState(edgesData);
 
+  const reactFlowWrapper = useRef(null);
+
+  const dispatch = useAppDispatch();
+
+  const handleNodeDragStop = (event: any, node: Node) => {
+    const tableId = node.id;
+    dispatch(updateTablePosition({ tableId, position: node.position }));
+  };
+
   useEffect(() => {
     if (tables && edgesData) {
       setNodes(tables);
@@ -51,8 +62,9 @@ function SchemaCanvas({ tableEdges }: Props) {
   );
 
   return (
-    <div className="h-screen w-screen relative">
+    <div className="h-screen w-screen relative" ref={reactFlowWrapper}>
       <Toolbar />
+
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -60,6 +72,7 @@ function SchemaCanvas({ tableEdges }: Props) {
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
         nodeTypes={nodeTypes}
+        onNodeDragStop={handleNodeDragStop}
       >
         <Controls />
         <Background color="#ccc" variant={BackgroundVariant.Lines} />

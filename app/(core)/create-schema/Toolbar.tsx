@@ -1,7 +1,11 @@
+'use client';
 import React from 'react';
 import { CirclePlus, CircleX, Save, ArrowRightFromLine, Share } from 'lucide-react';
 import AddTableDialog from './AddTableDialog';
+import ExportDialog from './ExportDialog';
 import { Button } from '@/components/ui/button';
+import { useAppDispatch } from '@/lib/state/hooks';
+import { deleteAllTables } from '@/lib/state/features/tablesSlice';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const toolbarIcons = [
@@ -38,6 +42,8 @@ const toolbarIcons = [
 ];
 
 const Toolbar = () => {
+  const dispatch = useAppDispatch();
+
   return (
     <div className="bg-[#6B50FF] z-50 text-white px-4 py-2 rounded-full absolute top-4 left-1/2 -translate-x-1/2">
       <div className="flex items-center space-x-6">
@@ -50,7 +56,7 @@ const Toolbar = () => {
                     <AddTableDialog>{toolbarItem.icon}</AddTableDialog>
                   )}
                   {toolbarItem.type === 'clear-tables' && (
-                    <Button onClick={() => {}} className="rounded-full">
+                    <Button onClick={() => dispatch(deleteAllTables())} className="rounded-full">
                       {toolbarItem.icon}
                     </Button>
                   )}
@@ -66,9 +72,7 @@ const Toolbar = () => {
                   )}
 
                   {toolbarItem.type === 'export-schema' && (
-                    <Button onClick={() => {}} className="rounded-full">
-                      {toolbarItem.icon}
-                    </Button>
+                    <ExportDialog> {toolbarItem.icon}</ExportDialog>
                   )}
                 </TooltipTrigger>
                 <TooltipContent>
