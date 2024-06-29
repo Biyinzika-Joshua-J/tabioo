@@ -17,12 +17,9 @@ import Toolbar from './Toolbar';
 import { TableT } from '@/lib/state/types';
 import { tablesData } from '@/data/tables';
 
-
 const nodeTypes = {
   table: Table
 };
-
-
 
 function SchemaCreatePage() {
   const [nodes, setNodes, onNodesChange] = useNodesState(tablesData.initialNodes);

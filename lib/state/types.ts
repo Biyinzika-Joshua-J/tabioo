@@ -9,12 +9,10 @@ export type TableT = {
 };
 
 export type EdgeT = {
-
-        id: string,
-        source: string,
-        target: string,
-      
-}
+  id: string;
+  source: string;
+  target: string;
+};
 
 export type ProviderState = {
   user: {

@@ -5,9 +5,9 @@ import AddFieldDialog from './AddFieldDialog';
 import { useAppSelector } from '@/lib/state/hooks';
 import { ProviderState } from '@/lib/state/types';
 
-
-
-const Table = ({ data: { name, rows } }: NodeProps<{ name: string, rows:{ field: string; type: string }[] }>) => {
+const Table = ({
+  data: { name, rows }
+}: NodeProps<{ name: string; rows: { field: string; type: string }[] }>) => {
   const state = useAppSelector<ProviderState>((state) => state.user);
   console.log(state);
 

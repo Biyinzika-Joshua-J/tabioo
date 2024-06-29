@@ -17,16 +17,14 @@ import Toolbar from './Toolbar';
 import { TableT } from '@/lib/state/types';
 import { tablesData } from '@/data/tables';
 
-
 const nodeTypes = {
   table: Table
 };
 
 interface Props {
-    tables : TableT[];
-    edges : string
+  tables: TableT[];
+  edges: string;
 }
-
 
 function SchemaCanvas() {
   const [nodes, setNodes, onNodesChange] = useNodesState(tablesData.initialNodes);
