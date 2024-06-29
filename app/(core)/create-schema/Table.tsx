@@ -2,6 +2,8 @@ import { Button } from '@/components/ui/button'
 import React from 'react'
 import { NodeProps, Handle, Position } from 'reactflow'
 import AddFieldDialog from './AddFieldDialog'
+import { useAppSelector } from '@/lib/state/hooks'
+import { ProviderState } from '@/lib/state/types'
 
 const rows = [
     { field: 'subscription_id', type: 'bigint' },
@@ -11,7 +13,12 @@ const rows = [
     { field: 'created_at', type: 'datetime' }
 ]
 
+
 const Table = ({data:{name}} : NodeProps<{name:string}>) => {
+
+    const state = useAppSelector<ProviderState>(state => state.user)
+    console.log(state)
+
   return (
     <div className=' bg-white min-w-52'>
         <div className='bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]'>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { CirclePlus, CircleX, Save, ArrowRightFromLine } from 'lucide-react'
+import { CirclePlus, CircleX, Save, ArrowRightFromLine, Share } from 'lucide-react'
 import AddTableDialog from './AddTableDialog'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,6 +35,12 @@ const toolbarIcons = [
         text: 'Export schema',
         type:'export-schema',
     },
+    {
+        icon: <Share/>,
+        tooltip: 'Share schema',
+        text: 'Share schema',
+        type:'share-schema',
+    },
 ]
 
 const Toolbar = () => {
@@ -59,6 +65,11 @@ const Toolbar = () => {
                                         }
                                         {
                                              toolbarItem.type === 'save-schema' && (  <Button onClick={()=>{}} className='rounded-full'>
+                                             {toolbarItem.icon}
+                                         </Button>)
+                                        }
+                                        {
+                                             toolbarItem.type === 'share-schema' && (  <Button onClick={()=>{}} className='rounded-full'>
                                              {toolbarItem.icon}
                                          </Button>)
                                         }
