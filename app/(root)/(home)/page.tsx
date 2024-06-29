@@ -1,10 +1,10 @@
-import Hero from "./Hero";
-import Image from "next/image";
+import Hero from './Hero';
+import Image from 'next/image';
 
 export default function Home() {
   return (
     <main>
-      <Hero/>
+      <Hero />
     </main>
   );
 }

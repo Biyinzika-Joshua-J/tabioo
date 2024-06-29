@@ -1,8 +1,19 @@
-"use client"
-import React, {useState, useRef, useEffect, useCallback} from 'react'
+'use client';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Konva from 'konva';
 import { KonvaEventObject } from 'konva/lib/Node';
-import { Stage, Star, Text, Layer,Group, Rect, Circle, RegularPolygon, Shape, Line } from 'react-konva';
+import {
+  Stage,
+  Star,
+  Text,
+  Layer,
+  Group,
+  Rect,
+  Circle,
+  RegularPolygon,
+  Shape,
+  Line
+} from 'react-konva';
 
 import Image from 'next/image';
 
@@ -10,28 +21,24 @@ import { tablesData } from '@/data/tables';
 import Table from './Table';
 import Toolbar from './Toolbar';
 
-
-
 import 'reactflow/dist/style.css';
 
 const WIDTH = 50;
 const HEIGHT = 50;
 
-const grid = [["#fff", "#fff"], ["#fff", "#fff"]];
-
-
+const grid = [
+  ['#fff', '#fff'],
+  ['#fff', '#fff']
+];
 
 const CreateSchemaPage = () => {
-
   const [stageScale, setStageScale] = useState(1);
   const [stageX, setStageX] = useState(0);
   const [stageY, setStageY] = useState(0);
   const [gridComponents, setGridComponents] = useState([]);
   const [stagePos, setStagePos] = useState({ x: 0, y: 0 });
 
- 
-
-  const handleWheel = (e:any) => {
+  const handleWheel = (e: any) => {
     e.evt.preventDefault();
 
     const scaleBy = 1.02;
@@ -54,7 +61,6 @@ const CreateSchemaPage = () => {
     setStageY(newY);
     // setStagePos({x:newX, y:newY})
   };
-
 
   useEffect(() => {
     const startX = Math.floor((-stagePos.x - window.innerWidth) / WIDTH) * WIDTH;
@@ -92,48 +98,42 @@ const CreateSchemaPage = () => {
     // @ts-ignore
     setGridComponents(components);
 
-    console.log(components.length)
+    console.log(components.length);
 
-    console.log(window.innerWidth, `Stage Pos x: ${stagePos.x}, Stage Pos y: ${stagePos.y}`)
+    console.log(window.innerWidth, `Stage Pos x: ${stagePos.x}, Stage Pos y: ${stagePos.y}`);
   }, [stagePos.x, stagePos.y]);
 
-
-
   return (
-    <div className='relative'>
-      <Toolbar/>
+    <div className="relative">
+      <Toolbar />
 
-      <Stage 
-         x={stagePos.x}
-         y={stagePos.y}
-         
-         onWheel={handleWheel}
-         scaleX={stageScale}
-         scaleY={stageScale}
-         width={window.innerWidth}
-         height={window.innerHeight}
-         draggable
-         onDragEnd={e => {
-           setStagePos(e.currentTarget.position());
-         }}
+      <Stage
+        x={stagePos.x}
+        y={stagePos.y}
+        onWheel={handleWheel}
+        scaleX={stageScale}
+        scaleY={stageScale}
+        width={window.innerWidth}
+        height={window.innerHeight}
+        draggable
+        onDragEnd={(e) => {
+          setStagePos(e.currentTarget.position());
+        }}
       >
-         <Layer>{gridComponents}</Layer>
+        <Layer>{gridComponents}</Layer>
 
-         <Layer>
-         
+        <Layer>
           {tablesData.map((table, index) => (
-            <div key={index} id={`${table.id}`}><Table  table={table} x={250 * index} y={50 * index} /></div>
+            <div key={index} id={`${table.id}`}>
+              <Table table={table} x={250 * index} y={50 * index} />
+            </div>
           ))}
+        </Layer>
 
-         </Layer>
-
-         <Layer>
-        
-         </Layer>
+        <Layer></Layer>
       </Stage>
-     
     </div>
-  )
-}
+  );
+};
 
-export default CreateSchemaPage
+export default CreateSchemaPage;
