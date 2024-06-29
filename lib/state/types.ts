@@ -1,4 +1,4 @@
-export type TableI = {
+export type TableT = {
   id: number;
   position: { x: number; y: number };
   data: {
@@ -7,6 +7,14 @@ export type TableI = {
   };
   type: string;
 };
+
+export type EdgeT = {
+
+        id: string,
+        source: string,
+        target: string,
+      
+}
 
 export type ProviderState = {
   user: {

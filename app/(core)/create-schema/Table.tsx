@@ -5,15 +5,9 @@ import AddFieldDialog from './AddFieldDialog';
 import { useAppSelector } from '@/lib/state/hooks';
 import { ProviderState } from '@/lib/state/types';
 
-const rows = [
-  { field: 'subscription_id', type: 'bigint' },
-  { field: 'user_id', type: 'bigint' },
-  { field: 'plan', type: 'varchar(50)' },
-  { field: 'status', type: 'varchar(50)' },
-  { field: 'created_at', type: 'datetime' }
-];
 
-const Table = ({ data: { name } }: NodeProps<{ name: string }>) => {
+
+const Table = ({ data: { name, rows } }: NodeProps<{ name: string, rows:{ field: string; type: string }[] }>) => {
   const state = useAppSelector<ProviderState>((state) => state.user);
   console.log(state);
 
