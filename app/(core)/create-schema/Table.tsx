@@ -6,7 +6,8 @@ import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
 import {
   updateTableName,
   updateFieldName,
-  updateFieldType
+  updateFieldType,
+  addRow
 } from '@/lib/state/features/tablesSlice';
 import { ProviderState } from '@/lib/state/types';
 import InlineEditableInput from '@/components/inputs/InlineEditableInput';
@@ -16,17 +17,18 @@ const Table = ({
   data: { name, rows, id }
 }: NodeProps<{ name: string; rows: { field: string; type: string }[]; id: string }>) => {
   const dispatch = useAppDispatch();
-  const tablesState = useAppSelector<ProviderState>((state) => state.tables);
 
   const changeTableNameHandler = (id: string, newName: string) => {
-    const data = { id, newName };
-
     dispatch(updateTableName({ newName, id }));
   };
-  // console.log(tablesState) use it to check if the table data has been updated
 
-  const changeTableFieldNameHandler = () => {
-    // ...
+  const changeTableFieldNameHandler = (rowIdx: number, newFieldName: string) => {
+    const tableId = id;
+    dispatch(updateFieldName({ newFieldName, rowIdx, tableId }));
+  };
+
+  const addRowToTable = (tableId: string, newRow: { field: string; type: string }) => {
+    dispatch(addRow({ tableId, newRow }));
   };
 
   const changeTableFieldTypeHandler = () => {
@@ -55,7 +57,11 @@ const Table = ({
             {rows.map((row, idx) => (
               <tr className="border-black border-[1px]" key={`key-${idx}`}>
                 <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px]">
-                  {row.field}
+                  <Editable
+                    initialText={row.field}
+                    saveFunc={(text: string) => changeTableFieldNameHandler(idx, text)}
+                    textStyles={'font-medium cursor-text'}
+                  />
 
                   <Handle
                     type="source"
@@ -68,6 +74,13 @@ const Table = ({
             ))}
           </tbody>
         </table>
+        <Button
+          onClick={() => {
+            addRowToTable('2', { field: 'Huh', type: 'String' });
+          }}
+        >
+          Add row test
+        </Button>
         <AddFieldDialog />
       </div>
     </div>

@@ -10,7 +10,7 @@ interface Props {
   props?: any;
   textStyles: string;
   childRef: any;
-  saveFunc: (text: string) => void;
+  saveFunc: any;
 }
 
 const InlineEditableInput = ({
@@ -43,7 +43,13 @@ const InlineEditableInput = ({
   return (
     <div {...props}>
       {isEditing ? (
-        <div onBlur={() => setEditing(false)} onKeyDown={(e) => handleKeyDown(e, type)}>
+        <div
+          onBlur={() => {
+            setEditing(false);
+            saveFunc(text);
+          }}
+          onKeyDown={(e) => handleKeyDown(e, type)}
+        >
           {children}
         </div>
       ) : (
@@ -64,7 +70,7 @@ const Editable = ({
 }: {
   initialText: string;
   textStyles?: string;
-  saveFunc: (text: string) => void;
+  saveFunc: any;
 }) => {
   const [text, setText] = useState(initialText);
   const inputRef = useRef(null);
@@ -84,7 +90,7 @@ const Editable = ({
         placeholder="Edit"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="font-bold"
+        className="font-bold "
       />
     </InlineEditableInput>
   );

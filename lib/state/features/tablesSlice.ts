@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { TableT, EdgeT } from '../types';
+import { TableT, EdgeT, ProviderState } from '../types';
+import { useAppSelector } from '../hooks';
 
 const initialState: { tables: TableT[] } = {
   tables: []
@@ -20,17 +21,41 @@ const tablesSlice = createSlice({
       if (table) {
         table.data.name = newName;
       }
+
+      // console.log(JSON.stringify(state, undefined, 2)) a way to view state
     },
 
-    updateFieldName: (state, action: PayloadAction<{ tables: TableT[] }>) => {
-      state.tables = action.payload.tables;
+    updateFieldName: (
+      state,
+      action: PayloadAction<{ newFieldName: string; rowIdx: number; tableId: string }>
+    ) => {
+      const { newFieldName, rowIdx, tableId } = action.payload;
+      const table = state.tables.find((table) => table.id === tableId);
+
+      if (table && table.data.rows[rowIdx]) {
+        table.data.rows[rowIdx].field = newFieldName;
+      }
+
+      // console.log(JSON.stringify(state, undefined, 2))
     },
 
     updateFieldType: (state, action: PayloadAction<{ tables: TableT[] }>) => {
       state.tables = action.payload.tables;
+    },
+
+    addRow: (
+      state,
+      action: PayloadAction<{ tableId: string; newRow: { field: string; type: string } }>
+    ) => {
+      const { tableId, newRow } = action.payload;
+      const table = state.tables.find((table) => table.id === tableId);
+      if (table) {
+        table.data.rows.push(newRow);
+      }
     }
   }
 });
 
-export const { setTables, updateFieldName, updateFieldType, updateTableName } = tablesSlice.actions;
+export const { setTables, updateFieldName, updateFieldType, updateTableName, addRow } =
+  tablesSlice.actions;
 export default tablesSlice.reducer;
