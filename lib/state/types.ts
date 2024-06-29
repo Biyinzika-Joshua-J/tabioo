@@ -20,4 +20,6 @@ export type ProviderState = {
     email: string;
     name: string;
   };
+  tables: TableT[];
+  edges: EdgeT[];
 };

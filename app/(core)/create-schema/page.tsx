@@ -1,51 +1,38 @@
 'use client';
-import { useCallback } from 'react';
-import ReactFlow, {
-  MiniMap,
-  Controls,
-  Background,
-  useNodesState,
-  useEdgesState,
-  addEdge,
-  BackgroundVariant,
-  MarkerType
-} from 'reactflow';
-
-import 'reactflow/dist/style.css';
-import Table from './Table';
-import Toolbar from './Toolbar';
-import { TableT } from '@/lib/state/types';
+import React, { useEffect } from 'react';
 import { tablesData } from '@/data/tables';
+import SchemaCanvas from './SchemaCanvas';
+import { useAppDispatch } from '@/lib/state/hooks';
+import { setTables } from '@/lib/state/features/tablesSlice';
+import { setTableEdges } from '@/lib/state/features/edgesSlice';
 
-const nodeTypes = {
-  table: Table
-};
+const SchemaCreatePage = () => {
+  // will be fetching the data from the backend here
+  const tables: any = tablesData.initialNodes;
+  const tableEdges: any = tablesData.initialEdges;
 
-function SchemaCreatePage() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(tablesData.initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(tablesData.initialEdges);
+  // Add the tables and edges data to the redux store
+  const dispatch = useAppDispatch();
 
-  const onConnect = useCallback(
-    (params: any) => setEdges((eds) => addEdge(params, eds)),
-    [setEdges]
-  );
+  useEffect(() => {
+    if (tables && tableEdges) {
+      dispatch(setTables({ tables }));
+      dispatch(setTableEdges({ edges: tableEdges }));
+    }
+  }, [tables, tableEdges, dispatch]);
+
+  /* 
+  Add a loading indicator if the data isn't yet fetched 
+    if (isLoading){
+      return <div>Loading...</div>
+    }
+  */
 
   return (
     <div className="h-screen w-screen relative">
-      <Toolbar />
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes}
-      >
-        <Controls />
-        <Background color="#ccc" variant={BackgroundVariant.Lines} />
-      </ReactFlow>
+      <SchemaCanvas tableEdges={tableEdges} />
     </div>
   );
-}
+};
 
 export default SchemaCreatePage;

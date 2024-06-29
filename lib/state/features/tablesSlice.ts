@@ -1,23 +1,16 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { TableT, EdgeT } from '../types';
 
-interface UserState {
-  id: number;
-  name: string;
-  email: string;
-}
-
-const initialState: UserState = {
-  id: 0,
-  name: 'Joshua Biyinzika',
-  email: 'joshua@gmail.com'
+const initialState: { tables: TableT[] } = {
+  tables: []
 };
 
 const tablesSlice = createSlice({
   name: 'tables',
   initialState,
   reducers: {
-    setTables: (state, action: PayloadAction<UserState>) => {
-      return action.payload;
+    setTables: (state, action: PayloadAction<{ tables: TableT[] }>) => {
+      state.tables = action.payload.tables;
     }
   }
 });

@@ -1,10 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit';
 import userSlice from './features/userSlice';
+import tablesSlice from './features/tablesSlice';
+import edgesSlice from './features/edgesSlice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-      user: userSlice
+      user: userSlice,
+      tables: tablesSlice,
+      edges: edgesSlice
     }
   });
 };

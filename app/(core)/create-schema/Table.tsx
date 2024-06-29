@@ -9,7 +9,7 @@ const Table = ({
   data: { name, rows }
 }: NodeProps<{ name: string; rows: { field: string; type: string }[] }>) => {
   const state = useAppSelector<ProviderState>((state) => state.user);
-  console.log(state);
+  // console.log(state);
 
   return (
     <div className=" bg-white min-w-52">

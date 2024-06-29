@@ -1,5 +1,5 @@
 'use client';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import ReactFlow, {
   MiniMap,
   Controls,
@@ -8,27 +8,42 @@ import ReactFlow, {
   useEdgesState,
   addEdge,
   BackgroundVariant,
-  MarkerType
+  MarkerType,
+  Node
 } from 'reactflow';
 
 import 'reactflow/dist/style.css';
 import Table from './Table';
 import Toolbar from './Toolbar';
-import { TableT } from '@/lib/state/types';
-import { tablesData } from '@/data/tables';
+import { useAppSelector } from '@/lib/state/hooks';
+import { setTables } from '@/lib/state/features/tablesSlice';
+import { setTableEdges } from '@/lib/state/features/edgesSlice';
+import { ProviderState } from '@/lib/state/types';
 
 const nodeTypes = {
   table: Table
 };
 
 interface Props {
-  tables: TableT[];
-  edges: string;
+  //tables: any;
+  tableEdges: any;
 }
 
-function SchemaCanvas() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(tablesData.initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(tablesData.initialEdges);
+function SchemaCanvas({ tableEdges }: Props) {
+  // @ts-ignore
+  const { tables } = useAppSelector<ProviderState>((state) => state.tables);
+  // @ts-ignore
+  const { edges: edgesData } = useAppSelector<ProviderState>((state) => state.edges);
+
+  const [nodes, setNodes, onNodesChange] = useNodesState(tables);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(edgesData);
+
+  useEffect(() => {
+    if (tables && edgesData) {
+      setNodes(tables);
+      setEdges(edgesData);
+    }
+  }, [setNodes, tables, edgesData, setEdges]);
 
   const onConnect = useCallback(
     (params: any) => setEdges((eds) => addEdge(params, eds)),
