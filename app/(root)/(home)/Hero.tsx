@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import { Play } from 'lucide-react';
 
 const BGPill = ({ left, top }: { left: string; top: string }) => {
   return (
@@ -43,9 +44,9 @@ const BGPill = ({ left, top }: { left: string; top: string }) => {
 
 const Hero = () => {
   return (
-    <div className="absolute top-0 h-screen w-full bg-white -z-50">
+    <div className=" h-screen w-full bg-white -z-50">
       <div className="h-[100%] w-full bg-gradient-to-r from-[#6B50FF] to-[#A145FF]  relative">
-        <div className="relative w-full h-full ">
+        <div className="relative w-full h-full max-lg:hidden">
           <div className={` absolute top-[10%] left-[20%] w-auto`}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -123,8 +124,14 @@ const Hero = () => {
               <Button className="px-6 rounded-full cursor-pointer !z-50" asChild>
                 <Link href={'/'}>Get started</Link>
               </Button>
-              <Button variant={'outline'} className="px-6 rounded-full cursor-pointer !z-50">
-                Watch Demo
+              <Button
+                variant={'outline'}
+                className="px-6 rounded-full cursor-pointer !z-50 flex space-x-2 items-center"
+              >
+                <span>Watch Demo</span>
+                <span className="">
+                  <Play className="h-4 w-4" fill="#000" />
+                </span>
               </Button>
             </div>
           </div>

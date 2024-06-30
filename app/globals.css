@@ -75,6 +75,27 @@
   }
 }
 
+@layer utilities{
+  .heading-1{
+    @apply md:text-3xl text-2xl mb-8;
+  }
+  .heading-2{
+    @apply md:text-2xl text-xl mb-4;
+  }
+
+  .flex-center{
+    @apply flex justify-center;
+  }
+
+  .flex-between{
+    @apply flex justify-between;
+  }
+
+  .no-focus {
+    @apply focus-visible:ring-0 focus-visible:ring-transparent focus-visible:ring-offset-0 !important;
+  }  
+}
+
 
 
 /* Custom scrollbar styles */

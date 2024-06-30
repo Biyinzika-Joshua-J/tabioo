@@ -4,9 +4,9 @@ import Footer from '@/components/shared/Footer';
 
 const layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <main className="relative">
+    <main className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="min-h-screen -z-10">{children}</main>
+      <main className="flex-1">{children}</main>
       <Footer />
     </main>
   );
