@@ -25,7 +25,7 @@ const Navbar = () => {
         <div>
           <div>
             <Button variant={'outline'} className="rounded-full px-6" asChild>
-              <Link href={'/'}>Sign in</Link>
+              <Link href={'/sign-in'}>Sign in</Link>
             </Button>
           </div>
         </div>

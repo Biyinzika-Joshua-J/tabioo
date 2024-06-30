@@ -122,7 +122,8 @@ const Hero = () => {
             </p>
             <div className="flex space-x-6 justify-center items-center pt-4">
               <Button className="px-6 rounded-full cursor-pointer !z-50" asChild>
-                <Link href={'/'}>Get started</Link>
+                {/* TODO: When the user is logged in, link to dashboard */}
+                <Link href={'/sign-up'}>Get started</Link>
               </Button>
               <Button
                 variant={'outline'}
@@ -130,7 +131,7 @@ const Hero = () => {
               >
                 <span>Watch Demo</span>
                 <span className="">
-                  <Play className="h-4 w-4" fill="#000" />
+                  <Play className="h-3 w-3" fill="#000" />
                 </span>
               </Button>
             </div>
