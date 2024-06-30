@@ -74,3 +74,25 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+
+/* Custom scrollbar styles */
+.vertical-scrollbar pre::-webkit-scrollbar {
+  width: 12px;
+}
+
+.vertical-scrollbar pre::-webkit-scrollbar-track {
+  background: rgb(40, 44, 52);
+  border-radius: 10px;
+}
+
+.vertical-scrollbar pre::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  border: 3px solid #1e1e1e; /* This creates a gap between the thumb and the track */
+}
+
+.vertical-scrollbar pre::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
