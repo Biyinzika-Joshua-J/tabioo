@@ -10,8 +10,6 @@ import { Label } from '@/components/ui/label';
 
 import Image from 'next/image';
 
-import GithubLogo from '@/components/svg-logos/Github';
-
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
