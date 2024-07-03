@@ -79,7 +79,7 @@ const Hero = () => {
         <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 flex justify-center">
           <div className="h-1/2 mb-48 text-center">
             <h2 className="text-white text-4xl font-bold pb-4">DB Schema designer</h2>
-            <p className="py-2 text-gray-100">Design your Database schema with ease.</p>
+            <p className="py-2 text-gray-100">DB schema design without the sweat.</p>
             <div className="flex space-x-6 justify-center items-center pt-4">
               <Button className="px-6 rounded-full cursor-pointer !z-50" asChild>
                 {/* TODO: When the user is logged in, link to dashboard */}
