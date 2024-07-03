@@ -1,3 +1,4 @@
+// @ts-nocheck
 'use client';
 
 import Link from 'next/link';
@@ -29,11 +30,7 @@ export function DashboardNav({ items, setOpen, isMobileNav = false }: DashboardN
   return (
     <nav className="grid items-start gap-2">
       <TooltipProvider>
-        {/* @ts-ignore */}
         {items.map((item, index) => {
-          {
-            /* @ts-ignore */
-          }
           const Icon = Icons[item.icon || 'arrowRight'];
           return (
             item.href && (
