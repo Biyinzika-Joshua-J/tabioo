@@ -53,7 +53,7 @@ const Table = ({
       </div>
       <div className="">
         <table className="min-w-52 w-full">
-          <Handle type="target" position={Position.Right} style={{ background: '#A9A9A9' }} />
+          {/* <Handle type="target" position={Position.Right} style={{ background: '#A9A9A9' }} /> */}
           <thead className="border-black border-[1px]">
             <tr>
               <th className="border-black border-r-[1px]">Field</th>
@@ -73,10 +73,19 @@ const Table = ({
                   <Handle
                     type="source"
                     position={Position.Left}
-                    style={{ display: 'block', background: '#A9A9A9' }}
+                    style={{ display: 'block', background: '#000' }}
+                    id={`${row.field}-${idx}-${id}`}
                   />
                 </td>
-                <td className="px-4 font-medium ">{row.type}</td>
+                <td className="px-4 font-medium relative">
+                  {row.type}
+                  <Handle
+                    type="target"
+                    position={Position.Right}
+                    style={{ display: 'block', background: '#000' }}
+                    id={`${row.field}-${row.type}-${idx}-${id}`}
+                  />
+                </td>
               </tr>
             ))}
           </tbody>

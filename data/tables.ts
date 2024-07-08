@@ -55,7 +55,9 @@ const initialEdges = [
   {
     id: 'e1-2',
     source: '1',
+    sourceHandle: 'posts_id-0-1',
     target: '2',
+    targetHandle: 'plan-varchar(50)-2-2',
     type: 'smoothstep'
   },
   {
