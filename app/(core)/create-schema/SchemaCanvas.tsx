@@ -21,6 +21,7 @@ import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
 import { setTables, updateTablePosition } from '@/lib/state/features/tablesSlice';
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ProviderState } from '@/lib/state/types';
+import './styles/canvas.css';
 
 const nodeTypes = {
   table: Table
