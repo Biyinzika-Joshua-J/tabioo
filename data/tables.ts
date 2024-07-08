@@ -55,17 +55,20 @@ const initialEdges = [
   {
     id: 'e1-2',
     source: '1',
-    target: '2'
+    target: '2',
+    type: 'smoothstep'
   },
   {
     id: 'e1-3',
     source: '3',
-    target: '1'
+    target: '1',
+    type: 'smoothstep'
   },
   {
     id: 'e1-4',
     source: '3',
-    target: '2'
+    target: '2',
+    type: 'smoothstep'
   }
 ];
 
