@@ -19,13 +19,13 @@ const navItems: any = [
 
   {
     title: 'Shared schemas',
-    href: '/dashboard/employee',
+    href: '/dashboard/shared-schemas',
     icon: 'employee',
-    label: 'employee'
+    label: 'Shared schemas'
   },
 
   {
-    title: 'Login',
+    title: 'Logout',
     href: '/',
     icon: 'login',
     label: 'login'

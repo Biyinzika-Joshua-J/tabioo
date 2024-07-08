@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export default function page() {
   return (
     <ScrollArea className="h-full">
-      <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">Content</div>
+      <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">Schemas</div>
     </ScrollArea>
   );
 }
