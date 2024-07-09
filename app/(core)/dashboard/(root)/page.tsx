@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import SchemaCard from './SchemaCard';
 import Link from 'next/link';
 
 import { Plus } from 'lucide-react';
@@ -20,7 +21,15 @@ export default function page() {
           </Button>
         </div>
 
-        <div></div>
+        <div>Search form</div>
+
+        <div className="flex flex-col space-y-8">
+          <SchemaCard />
+          <SchemaCard />
+          <SchemaCard />
+        </div>
+
+        <div>Pagination</div>
       </div>
     </ScrollArea>
   );

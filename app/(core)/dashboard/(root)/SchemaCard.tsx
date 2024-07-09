@@ -1,0 +1,111 @@
+'use client';
+import React, { useState } from 'react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { FilePenLine, Share, Trash2, Table } from 'lucide-react';
+import Link from 'next/link';
+import ToolTip from '@/components/shared/ToolTip';
+import Postgresql from '@/components/database-icons/Postgresql';
+import { truncateSentences } from '@/utils/text';
+
+interface Props {
+  id: number;
+  title: string;
+  dateCreated?: string;
+  dateUpdated?: string;
+  tables: number;
+  database: string;
+}
+
+const description =
+  "This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears.";
+
+const SchemaCard = () => {
+  const [seeMore, setSeeMore] = useState(false);
+  const descriptionTextLimit = 5;
+  return (
+    <>
+      <Card className="w-full">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>Schema name</CardTitle>
+          <div className="flex flex-row items-center space-x-2">
+            <Button onClick={() => {}} variant={'outline'}>
+              <ToolTip content="Delete schema">
+                <Trash2 />
+              </ToolTip>
+            </Button>
+            <Button onClick={() => {}} variant={'outline'}>
+              <ToolTip content="Share your schema with others">
+                <Share />
+              </ToolTip>
+            </Button>
+            <Button asChild>
+              <Link href={'/create-schema'} target="_blank">
+                <FilePenLine />
+                <span className="ml-2">Edit Schema</span>
+              </Link>
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <CardDescription>
+            {description.split(' ').length > descriptionTextLimit ? (
+              <>
+                {seeMore ? (
+                  <>
+                    <span>
+                      {truncateSentences(description, descriptionTextLimit)}
+                      <span>...</span>
+                    </span>
+                    <button
+                      className="cursor-pointer ml-2"
+                      onClick={() => setSeeMore((prev) => !prev)}
+                    >
+                      {' '}
+                      See more
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span>{truncateSentences(description, description.length)}</span>
+                    <button
+                      className="cursor-pointer ml-2"
+                      onClick={() => setSeeMore((prev) => !prev)}
+                    >
+                      {' '}
+                      See less
+                    </button>
+                  </>
+                )}
+              </>
+            ) : (
+              <>{truncateSentences(description, description.length)}</>
+            )}
+          </CardDescription>
+        </CardContent>
+        <CardFooter>
+          <div className="flex flex-row items-center space-x-2">
+            <div className="flex flex-row items-center space-x-2">
+              <Postgresql />
+              <span>PostgreSQL</span>
+            </div>
+
+            <div className="flex flex-row items-center space-x-2">
+              <Table />
+              <span>{`${20}`} Tables</span>
+            </div>
+          </div>
+        </CardFooter>
+      </Card>
+    </>
+  );
+};
+
+export default SchemaCard;
