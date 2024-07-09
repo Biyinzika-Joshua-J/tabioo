@@ -25,11 +25,11 @@ interface Props {
 }
 
 const description =
-  "This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears.";
+  "This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears.";
 
 const SchemaCard = () => {
   const [seeMore, setSeeMore] = useState(false);
-  const descriptionTextLimit = 5;
+  const descriptionTextLimit = 30;
   return (
     <>
       <Card className="w-full">
@@ -60,6 +60,17 @@ const SchemaCard = () => {
               <>
                 {seeMore ? (
                   <>
+                    <span>{truncateSentences(description, description.length)}</span>
+                    <button
+                      className="cursor-pointer ml-2"
+                      onClick={() => setSeeMore((prev) => !prev)}
+                    >
+                      {' '}
+                      See less
+                    </button>
+                  </>
+                ) : (
+                  <>
                     <span>
                       {truncateSentences(description, descriptionTextLimit)}
                       <span>...</span>
@@ -70,17 +81,6 @@ const SchemaCard = () => {
                     >
                       {' '}
                       See more
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span>{truncateSentences(description, description.length)}</span>
-                    <button
-                      className="cursor-pointer ml-2"
-                      onClick={() => setSeeMore((prev) => !prev)}
-                    >
-                      {' '}
-                      See less
                     </button>
                   </>
                 )}
