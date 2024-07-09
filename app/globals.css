@@ -96,6 +96,10 @@
   }  
 }
 
+body{
+  overflow-x: hidden;
+}
+
 
 
 /* Custom scrollbar styles */

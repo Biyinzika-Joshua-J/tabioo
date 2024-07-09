@@ -1,118 +1,125 @@
-import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import PageIllustration from './page-illustration';
+import Avatar01 from '@/public/images/avatar-01.jpg';
+import Avatar02 from '@/public/images/avatar-02.jpg';
+import Avatar03 from '@/public/images/avatar-03.jpg';
+import Avatar04 from '@/public/images/avatar-04.jpg';
+import Avatar05 from '@/public/images/avatar-05.jpg';
+import Avatar06 from '@/public/images/avatar-06.jpg';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import React from 'react';
-import { Play } from 'lucide-react';
 
-const Hero = () => {
+export default function HeroHome() {
   return (
-    <div className=" h-screen w-full bg-white -z-50">
-      <div className="h-[100%] w-full bg-gradient-to-r from-[#6B50FF] to-[#A145FF]  relative">
-        <div className="relative w-full h-full max-lg:hidden">
-          <div className={` absolute top-[10%] left-[20%] w-auto`}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="457"
-              height="525"
-              viewBox="0 0 457 525"
-              fill="none"
+    <section className="relative">
+      {/*<PageIllustration />*/}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Hero content */}
+        <div className="pb-12 pt-32 md:pb-20 md:pt-40">
+          {/* Section header */}
+          <div className="pb-12 text-center md:pb-16">
+            <div
+              className="mb-6 border-y [border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1]"
+              data-aos="zoom-y-out"
             >
-              <rect
-                x="-37"
-                y="77.4062"
-                width="183.103"
-                height="620.785"
-                rx="91.5514"
-                transform="rotate(-38.6688 -37 77.4062)"
-                fill="url(#paint0_linear_3_8)"
-                fill-opacity="0.32"
-              />
-              <defs>
-                <linearGradient
-                  id="paint0_linear_3_8"
-                  x1="54.5514"
-                  y1="77.4062"
-                  x2="86.384"
-                  y2="657.84"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0.236111" stop-color="#7373FF" />
-                  <stop offset="1" stop-color="#7373FF" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <div className={` absolute top-[25%] left-[50%] w-auto`}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="457"
-              height="525"
-              viewBox="0 0 457 525"
-              fill="none"
+              <div className="-mx-0.5 flex justify-center -space-x-3">
+                <Image
+                  className="box-content rounded-full border-2 border-gray-50"
+                  src={Avatar01}
+                  width={32}
+                  height={32}
+                  alt="Avatar 01"
+                />
+                <Image
+                  className="box-content rounded-full border-2 border-gray-50"
+                  src={Avatar02}
+                  width={32}
+                  height={32}
+                  alt="Avatar 01"
+                />
+                <Image
+                  className="box-content rounded-full border-2 border-gray-50"
+                  src={Avatar03}
+                  width={32}
+                  height={32}
+                  alt="Avatar 02"
+                />
+                <Image
+                  className="box-content rounded-full border-2 border-gray-50"
+                  src={Avatar04}
+                  width={32}
+                  height={32}
+                  alt="Avatar 03"
+                />
+                <Image
+                  className="box-content rounded-full border-2 border-gray-50"
+                  src={Avatar05}
+                  width={32}
+                  height={32}
+                  alt="Avatar 04"
+                />
+                <Image
+                  className="box-content rounded-full border-2 border-gray-50"
+                  src={Avatar06}
+                  width={32}
+                  height={32}
+                  alt="Avatar 05"
+                />
+              </div>
+            </div>
+            <h1
+              className="mb-6 border-y text-5xl font-bold [border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1] md:text-6xl"
+              data-aos="zoom-y-out"
+              data-aos-delay={150}
             >
-              <rect
-                x="-37"
-                y="77.4062"
-                width="183.103"
-                height="620.785"
-                rx="91.5514"
-                transform="rotate(-38.6688 -37 77.4062)"
-                fill="url(#paint0_linear_3_8)"
-                fill-opacity="0.32"
-              />
-              <defs>
-                <linearGradient
-                  id="paint0_linear_3_8"
-                  x1="54.5514"
-                  y1="77.4062"
-                  x2="86.384"
-                  y2="657.84"
-                  gradientUnits="userSpaceOnUse"
+              Database schema design <br className="max-lg:hidden" />
+              without the sweat
+            </h1>
+            <div className="mx-auto max-w-3xl">
+              <p className="mb-8 text-lg text-gray-700" data-aos="zoom-y-out" data-aos-delay={300}>
+                Simple is a modern website builder powered by AI that changes how companies create
+                user interfaces together.
+              </p>
+              <div className="relative before:absolute before:inset-0 before:border-y before:[border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1]">
+                <div
+                  className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center space-x-4"
+                  data-aos="zoom-y-out"
+                  data-aos-delay={450}
                 >
-                  <stop offset="0.236111" stop-color="#7373FF" />
-                  <stop offset="1" stop-color="#7373FF" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
+                  <Button variant={'outline'} asChild className="z-50">
+                    <Link href="/dashboard">Get started</Link>
+                  </Button>
+                  <Button asChild className="z-50">
+                    <Link href="/">Watch demo</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 flex justify-center">
-          <div className="h-1/2 mb-48 text-center">
-            <h2 className="text-white text-4xl font-bold pb-4">DB Schema designer</h2>
-            <p className="py-2 text-gray-100">DB schema design without the sweat.</p>
-            <div className="flex space-x-6 justify-center items-center pt-4">
-              <Button className="px-6 rounded-full cursor-pointer !z-50" asChild>
-                {/* TODO: When the user is logged in, link to dashboard */}
-                <Link href={'/sign-up'}>Get started</Link>
-              </Button>
-              <Button
-                variant={'outline'}
-                className="px-6 rounded-full cursor-pointer !z-50 flex space-x-2 items-center"
-              >
-                <span>Watch Demo</span>
-                <span className="">
-                  <Play className="h-3 w-3" fill="#000" />
+          {/* Hero image */}
+          <div className="mx-auto max-w-3xl" data-aos="zoom-y-out" data-aos-delay={600}>
+            <div className="relative aspect-video rounded-2xl bg-gray-900 px-5 py-3 shadow-xl before:pointer-events-none before:absolute before:-inset-5 before:border-y before:[border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1] after:absolute after:-inset-5 after:-z-10 after:border-x after:[border-image:linear-gradient(to_bottom,transparent,theme(colors.slate.300/.8),transparent)1]">
+              <div className="relative mb-8 flex items-center justify-between before:block before:h-[9px] before:w-[41px] before:bg-[length:16px_9px] before:[background-image:radial-gradient(circle_at_4.5px_4.5px,_theme(colors.gray.600)_4.5px,_transparent_0)] after:w-[41px]">
+                <span className="text-[13px] font-medium text-white">cruip.com</span>
+              </div>
+              <div className="font-mono text-gray-500 [&_span]:opacity-0">
+                <span className="animate-[code-1_10s_infinite] text-gray-200">npm login</span>{' '}
+                <span className="animate-[code-2_10s_infinite]">
+                  --registry=https://npm.pkg.github.com
                 </span>
-              </Button>
+                <br />
+                <span className="animate-[code-3_10s_infinite]">--scope=@phanatic</span>{' '}
+                <span className="animate-[code-4_10s_infinite]">Successfully logged-in.</span>
+                <br />
+                <br />
+                <span className="animate-[code-5_10s_infinite] text-gray-200">npm publish</span>
+                <br />
+                <span className="animate-[code-6_10s_infinite]">Package published.</span>
+              </div>
             </div>
           </div>
         </div>
-
-        <div className="absolute w-full bottom-0 left-0 max-lg:hidden ">
-          <svg viewBox="0 0 1440 320" className="w-full">
-            <path
-              fill="#fff"
-              fillOpacity="1"
-              d="M0,128C480,0,960,0,1440,128L1440,320L0,320Z"
-            ></path>
-          </svg>
-          <div className="absolute lg:-top-4 2xl:-top-10 left-1/2 transform -translate-x-1/2  z-50">
-            <Image src={'/assets/hero-image.png'} alt="Hero image" width={1000} height={1000} />
-          </div>
-        </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}

@@ -20,7 +20,7 @@ export default function BreadCrumb({ items }: BreadCrumbPropsType) {
       </Link>
       {items?.map((item: BreadCrumbType, index: number) => (
         <React.Fragment key={item.title}>
-          <ChevronRight />
+          <ChevronRight height={18} />
           <Link
             href={item.link}
             className={cn(
