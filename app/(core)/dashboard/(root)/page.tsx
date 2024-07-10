@@ -10,6 +10,8 @@ import { Plus } from 'lucide-react';
 import ServerPagination from '@/components/pagination/Pagination';
 import SearchSchemaInput from '@/components/forms/SearchSchemaInput';
 
+import NoSchemaScreen from '@/components/no-data-screens/NoSchemaScreen';
+
 export default function page() {
   return (
     <ScrollArea className="h-full">
