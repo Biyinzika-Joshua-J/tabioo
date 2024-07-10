@@ -9,7 +9,7 @@ import {
   PaginationNext,
   PaginationPrevious
 } from '@/components/ui/pagination';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 interface Props {
   totalPages: number;
@@ -30,7 +30,6 @@ const PaginationComp = ({ url_prefix, currentPage, totalPages }: Props) => {
   const pageNumbers = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
 
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   // const currentPage = parseInt(searchParams.get('page') ?? '1');
 

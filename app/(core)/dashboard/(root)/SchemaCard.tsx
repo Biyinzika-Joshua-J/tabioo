@@ -36,16 +36,24 @@ const SchemaCard = () => {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Schema name</CardTitle>
           <div className="flex flex-row items-center space-x-2">
-            <Button onClick={() => {}} variant={'outline'}>
-              <ToolTip content="Delete schema">
-                <Trash2 height={18} />
-              </ToolTip>
-            </Button>
-            <Button onClick={() => {}} variant={'outline'}>
-              <ToolTip content="Share your schema with others">
-                <Share height={18} />
-              </ToolTip>
-            </Button>
+            <ToolTip
+              content="Delete schema"
+              onClickHandler={() => {
+                alert('Deleted...');
+              }}
+            >
+              <Trash2 height={18} />
+            </ToolTip>
+
+            <ToolTip
+              content="Share your schema with others"
+              onClickHandler={() => {
+                alert('Share...');
+              }}
+            >
+              <Share height={18} />
+            </ToolTip>
+
             <Button asChild>
               <Link href={'/create-schema'} target="_blank">
                 <FilePenLine height={18} />
