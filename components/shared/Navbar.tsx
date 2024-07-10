@@ -7,7 +7,13 @@ import Logo from './logo';
 
 import { Button } from '../ui/button';
 
+import { useSession, signOut } from 'next-auth/react';
+
 export default function Navbar() {
+  const session = useSession();
+
+  console.log(session);
+
   const [top, setTop] = useState<boolean>(true);
 
   // detect whether user has scrolled the page down by 10px
@@ -30,16 +36,34 @@ export default function Navbar() {
           </div>
 
           <ul className="flex flex-1 items-center justify-end gap-3">
-            <li>
-              <Button asChild variant={'outline'}>
-                <Link href="/sign-in">Sign In</Link>
-              </Button>
-            </li>
-            <li>
-              <Button asChild>
-                <Link href="/sign-up">Sign Up</Link>
-              </Button>
-            </li>
+            {session.status === 'authenticated' && (
+              <>
+                <li>
+                  <Button onClick={() => signOut({ callbackUrl: '/' })} variant={'outline'}>
+                    Log out
+                  </Button>
+                </li>
+                <li>
+                  <Button asChild>
+                    <Link href="/dashboard">Dashboard</Link>
+                  </Button>
+                </li>
+              </>
+            )}
+            {session.status === 'unauthenticated' && (
+              <>
+                <li>
+                  <Button asChild variant={'outline'}>
+                    <Link href="/sign-in">Sign In</Link>
+                  </Button>
+                </li>
+                <li>
+                  <Button asChild>
+                    <Link href="/sign-up">Sign Up</Link>
+                  </Button>
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </div>
