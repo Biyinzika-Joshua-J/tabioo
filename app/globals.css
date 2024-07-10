@@ -77,10 +77,10 @@
 
 @layer utilities{
   .heading-1{
-    @apply md:text-3xl text-2xl mb-8;
+    @apply md:text-3xl text-2xl;
   }
   .heading-2{
-    @apply md:text-2xl text-xl mb-4;
+    @apply md:text-2xl text-xl;
   }
 
   .flex-center{

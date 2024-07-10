@@ -1,0 +1,99 @@
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, Controller } from 'react-hook-form';
+import { z } from 'zod';
+
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '../ui/textarea';
+import DatabaseSelect from './DatabaseSelect';
+import { createSchema } from '@/actions/schema/schema';
+import { createSchemaForm, defaultValuesCreateSchemaForm } from '@/schemas/forms/schemas';
+
+export function CreateSchemaForm() {
+  // 1. Define your form.
+  const form = useForm<z.infer<typeof createSchemaForm>>({
+    resolver: zodResolver(createSchemaForm),
+    defaultValues: {
+      ...defaultValuesCreateSchemaForm
+    }
+  });
+
+  // 2. Define a submit handler.
+
+  function onSubmit(values: z.infer<typeof createSchemaForm>) {
+    createSchema(values);
+    form.reset();
+    // if successful, redirect user to the schema page
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <div className="flex sm:flex-row max-sm:flex-col max-sm:space-y-10 sm:items-center sm:space-x-10">
+          <div className="sm:w-1/2 w-full">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name</FormLabel>
+                  <FormControl>
+                    <Input className="" placeholder="Schema name" {...field} />
+                  </FormControl>
+                  <FormDescription>Enter name of your schema</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="sm:w-1/2 w-full">
+            <FormField
+              control={form.control}
+              name="database"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Database</FormLabel>
+                  <FormControl>
+                    <DatabaseSelect value={field.value} onValueChange={field.onChange} />
+                  </FormControl>
+                  <FormDescription>Please choose a database</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+        </div>
+        <div className="">
+          <FormField
+            control={form.control}
+            name="about"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>About</FormLabel>
+                <FormControl>
+                  <Textarea placeholder="About your schema..." {...field} />
+                </FormControl>
+                <FormDescription>Enter a few details about your schema</FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        <Button type="submit" disabled={!form.formState.isValid || form.formState.isSubmitting}>
+          Submit
+        </Button>
+      </form>
+    </Form>
+  );
+}
