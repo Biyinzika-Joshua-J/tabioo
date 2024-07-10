@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { Dispatch, SetStateAction } from 'react';
 import { useSidebar } from '@/hooks/useSidebar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
+import { signOut } from 'next-auth/react';
 
 interface DashboardNavProps {
   items: any;
@@ -45,6 +46,9 @@ export function DashboardNav({ items, setOpen, isMobileNav = false }: DashboardN
                     )}
                     onClick={() => {
                       if (setOpen) setOpen(false);
+                      if (item.label === 'logout') {
+                        signOut({ callbackUrl: '/' });
+                      }
                     }}
                   >
                     <Icon className={`ml-3 size-5`} />

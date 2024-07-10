@@ -28,7 +28,7 @@ const navItems: any = [
     title: 'Logout',
     href: '/',
     icon: 'login',
-    label: 'login'
+    label: 'logout'
   }
 ];
 

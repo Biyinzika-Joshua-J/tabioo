@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 import Image from 'next/image';
+import { signIn } from 'next-auth/react';
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -14,9 +15,6 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
           <span className="w-full border-t" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
         </div>
       </div>
       <Button variant="outline" type="button">
@@ -32,13 +30,21 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           <span>GitHub</span>
         </div>
       </Button>
-      <Button variant="outline" type="button">
-        <div className="flex items-center space-x-5">
-          <Image src={'/assets/logo/google.png'} alt="Google logo" width={20} height={20} />
+      <form
+        action={async () => {
+          'use server';
+          await signIn('google', { redirectTo: '/dashboard' });
+        }}
+        className="w-full"
+      >
+        <Button variant="outline" className="w-full" type="submit">
+          <div className="flex items-center space-x-5">
+            <Image src={'/assets/logo/google.png'} alt="Google logo" width={20} height={20} />
 
-          <span>Google</span>
-        </div>
-      </Button>
+            <span>Google</span>
+          </div>
+        </Button>
+      </form>
     </div>
   );
 }
