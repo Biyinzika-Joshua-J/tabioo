@@ -13,7 +13,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.11.1]¨
+        node-version: [20.11.1]
     
     env:
         DATABASE_URL : ${{secrets.DATABASE_URL}}
