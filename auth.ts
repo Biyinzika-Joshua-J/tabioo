@@ -6,7 +6,7 @@ import prisma from './lib/prisma';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: PrismaAdapter(prisma),
-  providers: [Google],
+  providers: [Google, Github],
   session: {
     strategy: 'jwt'
   },

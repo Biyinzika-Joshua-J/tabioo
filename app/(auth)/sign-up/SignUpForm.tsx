@@ -17,19 +17,27 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           <span className="w-full border-t" />
         </div>
       </div>
-      <Button variant="outline" type="button">
-        <div className="flex items-center space-x-5">
-          <Image
-            src={'/assets/logo/github.png'}
-            alt="Github logo"
-            width={20}
-            height={20}
-            className="invert"
-          />
+      <form
+        action={async () => {
+          'use server';
+          await signIn('github', { redirectTo: '/dashboard' });
+        }}
+        className="w-full"
+      >
+        <Button variant="outline" type="submit" className="w-full">
+          <div className="flex items-center space-x-5">
+            <Image
+              src={'/assets/logo/github.png'}
+              alt="Github logo"
+              width={20}
+              height={20}
+              className="invert"
+            />
 
-          <span>GitHub</span>
-        </div>
-      </Button>
+            <span>GitHub</span>
+          </div>
+        </Button>
+      </form>
       <form
         action={async () => {
           'use server';
