@@ -25,7 +25,7 @@ const databases = [
 
 const DatabaseSelect = ({ value, onValueChange }: Props) => {
   return (
-    <Select onValueChange={onValueChange}>
+    <Select value={value} onValueChange={onValueChange}>
       <SelectTrigger className="w-full">
         <SelectValue placeholder="Choose database" />
       </SelectTrigger>

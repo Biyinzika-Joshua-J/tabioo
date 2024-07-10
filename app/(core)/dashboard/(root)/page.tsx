@@ -7,6 +7,8 @@ import SchemaCard from './SchemaCard';
 import Link from 'next/link';
 
 import { Plus } from 'lucide-react';
+import ServerPagination from '@/components/pagination/Pagination';
+import SearchSchemaInput from '@/components/forms/SearchSchemaInput';
 
 export default function page() {
   return (
@@ -21,7 +23,9 @@ export default function page() {
           </Button>
         </div>
 
-        <div>Search form</div>
+        <div className="py-6">
+          <SearchSchemaInput />
+        </div>
 
         <div className="flex flex-col space-y-8">
           <SchemaCard />
@@ -29,7 +33,9 @@ export default function page() {
           <SchemaCard />
         </div>
 
-        <div>Pagination</div>
+        <div className="pt-6">
+          <ServerPagination currentPage={1} totalPages={20} url_prefix="dashboard" />
+        </div>
       </div>
     </ScrollArea>
   );
