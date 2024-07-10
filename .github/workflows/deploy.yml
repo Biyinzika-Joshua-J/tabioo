@@ -18,7 +18,7 @@ jobs:
     env:
         DATABASE_URL : ${{secrets.DATABASE_URL}}
         AUTH_SECRET : ${{secrets.AUTH_SECRET}}
-        NEXTAUTH_URL : ${{secrets.NEXTAUTH_URL}}
+        AUTH_URL : ${{secrets.AUTH_URL}}
         AUTH_GOOGLE_ID : ${{secrets.AUTH_GOOGLE_ID}}
         AUTH_GOOGLE_SECRET : ${{secrets.AUTH_GOOGLE_SECRET}}
         AUTH_GITHUB_ID : ${{secrets.AUTH_GITHUB_ID}}
@@ -39,7 +39,7 @@ jobs:
       run: |
         echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> .env
         echo "AUTH_SECRET=${{ secrets.AUTH_SECRET }}" >> .env
-        echo "NEXTAUTH_URL=${{ secrets.NEXTAUTH_URL }}" >> .env
+        echo "AUTH_URL=${{ secrets.AUTH_URL }}" >> .env
         echo "AUTH_GOOGLE_ID=${{ secrets.AUTH_GOOGLE_ID }}" >> .env
         echo "AUTH_GOOGLE_SECRET=${{ secrets.AUTH_GOOGLE_SECRET }}" >> .env
         echo "AUTH_GITHUB_ID=${{ secrets.AUTH_GITHUB_ID }}" >> .env
