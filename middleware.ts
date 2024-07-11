@@ -5,7 +5,7 @@ import type { NextRequest } from 'next/server';
 
 const protectedRoutes = ['/dashboard', '/profile'];
 
-const unprotectedRoutes = ['/', '/login'];
+// const unprotectedRoutes = ['/', '/login'];
 
 export async function middleware(request: NextRequest) {
   const session = await auth();
