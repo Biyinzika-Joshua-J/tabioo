@@ -10,7 +10,7 @@ import React from 'react';
 interface Props {
   children: React.ReactNode;
   menuItems: {
-    value: string;
+    value: any;
     method: any;
   }[];
 

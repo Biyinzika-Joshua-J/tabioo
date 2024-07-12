@@ -35,12 +35,19 @@ const tablesSlice = createSlice({
       if (table && table.data.rows[rowIdx]) {
         table.data.rows[rowIdx].field = newFieldName;
       }
-
-      // console.log(JSON.stringify(state, undefined, 2))
     },
 
-    updateFieldType: (state, action: PayloadAction<{ tables: TableT[] }>) => {
-      state.tables = action.payload.tables;
+    updateFieldType: (
+      state,
+      action: PayloadAction<{ newFieldType: string; rowIdx: number; tableId: string }>
+    ) => {
+      const { newFieldType, rowIdx, tableId } = action.payload;
+      console.log(rowIdx);
+      const table = state.tables.find((table) => table.id === tableId);
+
+      if (table && table.data.rows[rowIdx]) {
+        table.data.rows[rowIdx].type = newFieldType;
+      }
     },
 
     addRow: (
@@ -98,13 +105,9 @@ const tablesSlice = createSlice({
       const { tableId, rowIdx } = action.payload;
       const table = state.tables.find((table) => table.id === tableId);
 
-      console.log(JSON.stringify(table?.data.rows));
-
       if (table && rowIdx >= 0 && rowIdx < table.data.rows.length) {
         table.data.rows = table.data.rows.filter((_, index) => index !== rowIdx);
       }
-
-      console.log(table?.data.rows);
     }
   }
 });

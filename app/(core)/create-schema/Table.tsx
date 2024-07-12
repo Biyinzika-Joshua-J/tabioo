@@ -1,5 +1,6 @@
+'use client';
 import { Button } from '@/components/ui/button';
-import React from 'react';
+import React, { useState } from 'react';
 import { NodeProps, Handle, Position } from 'reactflow';
 import AddFieldDialog from './AddFieldDialog';
 import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
@@ -16,10 +17,15 @@ import { ProviderState } from '@/lib/state/types';
 import InlineEditableInput from '@/components/inputs/InlineEditableInput';
 import Editable from '@/components/inputs/InlineEditableInput';
 import Menu from '@/components/context-menu/ContextMenu';
+import FieldTypeChangeDialog from './FieldTypeChangeDialog';
+import FieldTypeContextMenu from './FieldTypeContextMenu';
 
 const Table = ({
   data: { name, rows, id }
 }: NodeProps<{ name: string; rows: { field: string; type: string }[]; id: string }>) => {
+  const [currentRowIdx, setCurrentRowIdx] = useState<number | null>(null);
+  const [isTypeChangeDialogOpen, setIsTypeChangeDialogOpen] = useState(false);
+
   const dispatch = useAppDispatch();
 
   const changeTableNameHandler = (id: string, newName: string) => {
@@ -29,10 +35,6 @@ const Table = ({
   const changeTableFieldNameHandler = (rowIdx: number, newFieldName: string) => {
     const tableId = id;
     dispatch(updateFieldName({ newFieldName, rowIdx, tableId }));
-  };
-
-  const changeTableFieldTypeHandler = () => {
-    // ...
   };
 
   const tableContextMenu = [
@@ -98,20 +100,9 @@ const Table = ({
                   />
                 </td>
                 <td className=" font-medium relative">
-                  <Menu
-                    menuItems={[
-                      ...fieldContextMenu,
-                      {
-                        value: 'Delete field',
-                        method: () => {
-                          dispatch(deleteRow({ tableId: id, rowIdx: idx }));
-                        }
-                      }
-                    ]}
-                    classes="px-4"
-                  >
+                  <FieldTypeContextMenu classes="px-4" tableId={id} rowIdx={idx}>
                     {row.type}
-                  </Menu>
+                  </FieldTypeContextMenu>
                   <Handle
                     type="target"
                     position={Position.Right}
