@@ -11,6 +11,14 @@ const edgesSlice = createSlice({
   reducers: {
     setTableEdges: (state, action: PayloadAction<{ edges: EdgeT[] }>) => {
       state.edges = action.payload.edges;
+    },
+
+    addTableEdge: (state, action: PayloadAction<{ edges: EdgeT[] }>) => {
+      // ...
+    },
+
+    removeTableEdge: (state, action: PayloadAction<{ edges: EdgeT[] }>) => {
+      // ...
     }
   }
 });

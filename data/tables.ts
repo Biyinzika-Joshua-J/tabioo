@@ -8,11 +8,41 @@ const initialNodes = [
       id: '1',
       name: 'Posts',
       rows: [
-        { field: 'posts_id', type: 'bigint' },
-        { field: 'user_id', type: 'bigint' },
-        { field: 'plan', type: 'varchar(50)' },
-        { field: 'status', type: 'varchar(50)' },
-        { field: 'created_at', type: 'datetime' }
+        {
+          field: 'posts_id',
+          type: 'bigint',
+          rowId: 'IrYF7sza',
+          sourceId: 'source-28vI2kOn',
+          targetId: 'target-jJseQWCi'
+        },
+        {
+          field: 'user_id',
+          type: 'bigint',
+          rowId: 'V1mfKD4j',
+          sourceId: 'source-9jUIklYn',
+          targetId: 'target-rf0ts2s2'
+        },
+        {
+          field: 'plan',
+          type: 'varchar(50)',
+          rowId: '9Vp5AaZb',
+          sourceId: 'source-y1kNuq07-un',
+          targetId: 'target-ZaH3rn3n'
+        },
+        {
+          field: 'status',
+          type: 'varchar(50)',
+          rowId: 'GYhvrChn',
+          sourceId: 'source-MIE5xSU2',
+          targetId: 'target-ZRb63zDj'
+        },
+        {
+          field: 'created_at',
+          type: 'datetime',
+          rowId: 'U1acKZuw',
+          sourceId: 'source-zyXCZsuw',
+          targetId: 'target-rtHpriaq'
+        }
       ]
     },
     type: 'table'
@@ -24,11 +54,41 @@ const initialNodes = [
       id: '2',
       name: 'Comments',
       rows: [
-        { field: 'comments_id', type: 'bigint' },
-        { field: 'user_id', type: 'bigint' },
-        { field: 'plan', type: 'varchar(50)' },
-        { field: 'status', type: 'varchar(50)' },
-        { field: 'created_at', type: 'datetime' }
+        {
+          field: 'comments_id',
+          type: 'bigint',
+          rowId: 'x1OdVWGp',
+          sourceId: 'source-7EI3nWLm',
+          targetId: 'target-iIIYyFn1'
+        },
+        {
+          field: 'user_id',
+          type: 'bigint',
+          rowId: 'EYX3LcXJ',
+          sourceId: 'source-iFIiVaUv',
+          targetId: 'target-IHAa4c88'
+        },
+        {
+          field: 'plan',
+          type: 'varchar(50)',
+          rowId: 'meKYo0bU',
+          sourceId: 'source-FK1vqpwN',
+          targetId: 'target-AS1pUtAu'
+        },
+        {
+          field: 'status',
+          type: 'varchar(50)',
+          rowId: 'koJ8lBvr',
+          sourceId: 'source-6xX5OmRl',
+          targetId: 'target-wX6VA1H6-un'
+        },
+        {
+          field: 'created_at',
+          type: 'datetime',
+          rowId: 'ENXPcp9v',
+          sourceId: 'source-8UPSTJIF',
+          targetId: 'target-N5IO2SwV'
+        }
       ]
     },
     type: 'table'
@@ -40,17 +100,48 @@ const initialNodes = [
       id: '3',
       name: 'Users',
       rows: [
-        { field: 'id', type: 'bigint' },
-        { field: 'user_id', type: 'bigint' },
-        { field: 'plan', type: 'varchar(50)' },
-        { field: 'status', type: 'varchar(50)' },
-        { field: 'created_at', type: 'datetime' }
+        {
+          field: 'id',
+          type: 'bigint',
+          rowId: '4Gvdrmim',
+          sourceId: 'source-YxmYFdbP',
+          targetId: 'target-5Vub7mAi'
+        },
+        {
+          field: 'user_id',
+          type: 'bigint',
+          rowId: 'GCWyL7Rv',
+          sourceId: 'source-0xH1yEcx',
+          targetId: 'target-m1obmrNm'
+        },
+        {
+          field: 'plan',
+          type: 'varchar(50)',
+          rowId: 'HhwobTme',
+          sourceId: 'source-DYjF1eUi',
+          targetId: 'target-yCx1Hxap'
+        },
+        {
+          field: 'status',
+          type: 'varchar(50)',
+          rowId: 'WXlVOdnx',
+          sourceId: 'source-4em5Uobp',
+          targetId: 'target-BOWOMC1s'
+        },
+        {
+          field: 'created_at',
+          type: 'datetime',
+          rowId: 'g73Kjzwh',
+          sourceId: 'source-OzxgkEkF',
+          targetId: 'target-UG3ddZFb'
+        }
       ]
     },
     type: 'table'
   }
 ];
 
+/*
 const initialEdges = [
   {
     id: 'e1-2',
@@ -70,6 +161,18 @@ const initialEdges = [
     id: 'e1-4',
     source: '3',
     target: '2',
+    type: 'smoothstep'
+  }
+];
+*/
+
+const initialEdges: any = [
+  {
+    id: 'e1-2',
+    source: '1',
+    sourceHandle: 'source-y1kNuq07-un',
+    target: '2',
+    targetHandle: 'target-wX6VA1H6-un',
     type: 'smoothstep'
   }
 ];

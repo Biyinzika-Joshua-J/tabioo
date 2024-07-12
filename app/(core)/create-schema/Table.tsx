@@ -20,9 +20,19 @@ import Menu from '@/components/context-menu/ContextMenu';
 import FieldTypeChangeDialog from './FieldTypeChangeDialog';
 import FieldTypeContextMenu from './FieldTypeContextMenu';
 
-const Table = ({
-  data: { name, rows, id }
-}: NodeProps<{ name: string; rows: { field: string; type: string }[]; id: string }>) => {
+interface Props {
+  name: string;
+  id: string;
+  rows: {
+    field: string;
+    type: string;
+    rowId: string;
+    sourceId: string;
+    targetId: string;
+  }[];
+}
+
+const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
   const [currentRowIdx, setCurrentRowIdx] = useState<number | null>(null);
   const [isTypeChangeDialogOpen, setIsTypeChangeDialogOpen] = useState(false);
 
@@ -96,7 +106,7 @@ const Table = ({
                     type="source"
                     position={Position.Left}
                     style={{ display: 'block', background: '#000' }}
-                    id={`${row.field}-${idx}-${id}`}
+                    id={`${row.sourceId}`}
                   />
                 </td>
                 <td className=" font-medium relative">
@@ -107,7 +117,7 @@ const Table = ({
                     type="target"
                     position={Position.Right}
                     style={{ display: 'block', background: '#000' }}
-                    id={`${row.field}-${row.type}-${idx}-${id}`}
+                    id={`${row.targetId}`}
                   />
                 </td>
               </tr>

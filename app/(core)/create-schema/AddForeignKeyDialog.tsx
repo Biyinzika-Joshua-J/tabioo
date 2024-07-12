@@ -13,6 +13,8 @@ import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
 import { addRow, updateFieldType } from '@/lib/state/features/tablesSlice';
 import FieldTypeSelector from './FieldTypeSelector';
 import { Button } from '@/components/ui/button';
+import { ProviderState } from '@/lib/state/types';
+import TableFieldSelector from './TableFieldSelector';
 
 interface Props {
   tableId: string;
@@ -23,6 +25,24 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
   const [fieldType, setFieldType] = useState('');
   const [open, setOpen] = useState(false);
 
+  /*
+      - unique id of the edge // - will be, sourcetableid-targettableid
+      - source - id of the current table
+      - sourceHandle - id of the field source handle from which the edge is coming
+      - target - id of the target table
+      - targetHandle - id of the field the edge will terminate at
+      - type - const (smoothstep)
+  */
+
+  const edge = {
+    id: 'e1-2',
+    source: tableId,
+    sourceHandle: 'posts_id-0-1',
+    target: '2',
+    targetHandle: 'plan-varchar(50)-2-2',
+    type: 'smoothstep'
+  };
+
   const dispatch = useAppDispatch();
 
   const onFieldTypeChangeHandler = () => {
@@ -30,6 +50,18 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
       console.log('foreign key added');
     }
   };
+
+  /*
+    algo:
+    - fetch all the tables we have in memory - done
+    -- from each table, get fields (name & id) with the target ids of all fields in the table
+    --- default target is the id field
+
+    when user creates fk:
+    - Create a new field in the current table.
+    --- by default, the field name is in the form tablename_id
+    --- link the newly created field to the primary field of the table the user selected
+  */
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -41,7 +73,10 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
           <DialogTitle>Add foreign key</DialogTitle>
           <div className="">
             <div className="my-4">
-              <FieldTypeSelector setFieldType={(type: string) => setFieldType(type)} />
+              <TableFieldSelector
+                tableId={tableId}
+                setFieldType={(type: string) => setFieldType(type)}
+              />
             </div>
           </div>
         </DialogHeader>
