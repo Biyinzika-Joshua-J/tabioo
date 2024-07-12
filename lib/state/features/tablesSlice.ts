@@ -87,6 +87,24 @@ const tablesSlice = createSlice({
 
     deleteAllTables: (state) => {
       state.tables = [];
+    },
+
+    deleteTable: (state, action: PayloadAction<{ tableId: string }>) => {
+      const { tableId } = action.payload;
+      state.tables = state.tables.filter((table) => table.id !== tableId);
+    },
+
+    deleteRow: (state, action: PayloadAction<{ tableId: string; rowIdx: number }>) => {
+      const { tableId, rowIdx } = action.payload;
+      const table = state.tables.find((table) => table.id === tableId);
+
+      console.log(JSON.stringify(table?.data.rows));
+
+      if (table && rowIdx >= 0 && rowIdx < table.data.rows.length) {
+        table.data.rows = table.data.rows.filter((_, index) => index !== rowIdx);
+      }
+
+      console.log(table?.data.rows);
     }
   }
 });
@@ -99,6 +117,8 @@ export const {
   addRow,
   addTable,
   updateTablePosition,
-  deleteAllTables
+  deleteAllTables,
+  deleteTable,
+  deleteRow
 } = tablesSlice.actions;
 export default tablesSlice.reducer;

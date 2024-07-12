@@ -8,11 +8,14 @@ import {
   updateFieldName,
   updateFieldType,
   addRow,
-  updateTablePosition
+  updateTablePosition,
+  deleteTable,
+  deleteRow
 } from '@/lib/state/features/tablesSlice';
 import { ProviderState } from '@/lib/state/types';
 import InlineEditableInput from '@/components/inputs/InlineEditableInput';
 import Editable from '@/components/inputs/InlineEditableInput';
+import Menu from '@/components/context-menu/ContextMenu';
 
 const Table = ({
   data: { name, rows, id }
@@ -28,15 +31,27 @@ const Table = ({
     dispatch(updateFieldName({ newFieldName, rowIdx, tableId }));
   };
 
-  const addRowToTable = (tableId: string, newRow: { field: string; type: string }) => {
-    dispatch(addRow({ tableId, newRow }));
-  };
-
   const changeTableFieldTypeHandler = () => {
     // ...
   };
 
-  const handleTableDrag = () => {};
+  const tableContextMenu = [
+    {
+      value: 'Delete Table',
+      method: () => {
+        dispatch(deleteTable({ tableId: id }));
+      }
+    }
+  ];
+
+  const fieldContextMenu = [
+    {
+      value: 'Add foreign key',
+      method: () => {
+        alert('foreign key added...');
+      }
+    }
+  ];
 
   return (
     <div
@@ -44,13 +59,15 @@ const Table = ({
       draggable
       onDragStart={() => console.log('I have been draged')}
     >
-      <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
-        <Editable
-          initialText={name}
-          saveFunc={(text: string) => changeTableNameHandler(id, text)}
-          textStyles={'font-bold cursor-text'}
-        />
-      </div>
+      <Menu menuItems={tableContextMenu}>
+        <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+          <Editable
+            initialText={name}
+            saveFunc={(text: string) => changeTableNameHandler(id, text)}
+            textStyles={'font-bold cursor-text'}
+          />
+        </div>
+      </Menu>
       <div className="">
         <table className="min-w-52 w-full">
           {/* <Handle type="target" position={Position.Right} style={{ background: '#A9A9A9' }} /> */}
@@ -62,7 +79,10 @@ const Table = ({
           </thead>
           <tbody className="w-full">
             {rows.map((row, idx) => (
-              <tr className="border-black border-[1px]" key={`key-${idx} w-full`}>
+              <tr
+                className="border-black border-[1px]"
+                key={`key-${name}-${idx}-${row.field}-${row.type}`}
+              >
                 <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px] ">
                   <Editable
                     initialText={row.field}
@@ -77,8 +97,21 @@ const Table = ({
                     id={`${row.field}-${idx}-${id}`}
                   />
                 </td>
-                <td className="px-4 font-medium relative">
-                  {row.type}
+                <td className=" font-medium relative">
+                  <Menu
+                    menuItems={[
+                      ...fieldContextMenu,
+                      {
+                        value: 'Delete field',
+                        method: () => {
+                          dispatch(deleteRow({ tableId: id, rowIdx: idx }));
+                        }
+                      }
+                    ]}
+                    classes="px-4"
+                  >
+                    {row.type}
+                  </Menu>
                   <Handle
                     type="target"
                     position={Position.Right}
