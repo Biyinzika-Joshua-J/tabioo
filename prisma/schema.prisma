@@ -20,6 +20,8 @@ model User {
  
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  schema Schema[]
 }
  
 model Account {
@@ -75,4 +77,48 @@ model Authenticator {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
  
   @@id([userId, credentialID])
+}
+
+model Schema {
+  id  String @id @default(cuid())
+  name String 
+  description String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tables Table[]
+  edges Edge[]
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  numberOfTables Int
+}
+
+model Table {
+  id String @id @default(cuid())
+  name String 
+  schemaId String
+  schema Schema @relation(fields: [schemaId], references: [id], onDelete: Cascade)
+  tableData Json
+  row Row[]
+}
+
+model Row {
+  id String @id @default(cuid())
+  field String
+  type String
+  sourceId String @default(cuid())
+  targetId String @default(cuid())
+  tableId String
+  table Table @relation(fields: [tableId], references: [id], onDelete: Cascade)
+}
+
+
+model Edge {
+  id String @id @default(cuid())
+  schemaId String
+  schema Schema @relation(fields: [schemaId], references: [id], onDelete: Cascade)
+  source String // tableId
+  target String // tableId
+  sourceId String // source table id
+  targetId String // target table id
+  type String @default("smoothstep") 
 }

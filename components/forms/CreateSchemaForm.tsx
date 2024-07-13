@@ -41,7 +41,7 @@ export function CreateSchemaForm() {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <div className="flex sm:flex-row max-sm:flex-col max-sm:space-y-10 sm:items-center sm:space-x-10">
-          <div className="sm:w-1/2 w-full">
+          <div className="w-full">
             <FormField
               control={form.control}
               name="name"
@@ -49,7 +49,7 @@ export function CreateSchemaForm() {
                 <FormItem>
                   <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input className="" placeholder="Schema name" {...field} />
+                    <Input className="w-full" placeholder="Schema name" {...field} />
                   </FormControl>
                   <FormDescription>Enter name of your schema</FormDescription>
                   <FormMessage />
@@ -57,7 +57,8 @@ export function CreateSchemaForm() {
               )}
             />
           </div>
-          <div className="sm:w-1/2 w-full">
+
+          {/* <div className="sm:w-1/2 w-full">
             <FormField
               control={form.control}
               name="database"
@@ -72,7 +73,7 @@ export function CreateSchemaForm() {
                 </FormItem>
               )}
             />
-          </div>
+          </div> */}
         </div>
         <div className="">
           <FormField

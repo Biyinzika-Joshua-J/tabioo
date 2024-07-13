@@ -14,32 +14,30 @@ import Link from 'next/link';
 import ToolTip from '@/components/shared/ToolTip';
 import Postgresql from '@/components/database-icons/Postgresql';
 import { truncateSentences } from '@/utils/text';
+import { deleteSchema } from '@/actions/schema/schema';
 
 interface Props {
   id: number;
-  title: string;
+  name: string;
   dateCreated?: string;
   dateUpdated?: string;
   tables: number;
-  database: string;
+  description: string;
 }
 
-const description =
-  "This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears This is a short description that will be truncated. It should only show a few lines of text before the 'More' button appears.";
-
-const SchemaCard = () => {
+const SchemaCard = ({ name, description, tables, id }: Props) => {
   const [seeMore, setSeeMore] = useState(false);
   const descriptionTextLimit = 30;
   return (
     <>
       <Card className="w-full">
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Schema name</CardTitle>
+          <CardTitle>{name}</CardTitle>
           <div className="flex flex-row items-center space-x-2">
             <ToolTip
               content="Delete schema"
-              onClickHandler={() => {
-                alert('Deleted...');
+              onClickHandler={async () => {
+                await deleteSchema(id);
               }}
             >
               <Trash2 height={18} />
@@ -48,14 +46,14 @@ const SchemaCard = () => {
             <ToolTip
               content="Share your schema with others"
               onClickHandler={() => {
-                alert('Share...');
+                alert(id);
               }}
             >
               <Share height={18} />
             </ToolTip>
 
             <Button asChild>
-              <Link href={'/create-schema'} target="_blank">
+              <Link href={`/create-schema/${id}`} target="_blank">
                 <FilePenLine height={18} />
                 <span className="ml-2">Edit Schema</span>
               </Link>
@@ -107,7 +105,7 @@ const SchemaCard = () => {
 
             <div className="flex flex-row items-center space-x-2">
               <Table />
-              <span>{`${20}`} Tables</span>
+              <span>{`${tables}`} Tables</span>
             </div>
           </div>
         </CardFooter>

@@ -37,7 +37,17 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
               <Input
                 placeholder="Table name"
                 value={tableName}
-                onChange={(e) => setTableName(e.target.value)}
+                onChange={(e) => {
+                  setTableName(e.target.value);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    // submit
+                    setOpen(false);
+                    setTableName('');
+                    createNewTable(tableName);
+                  }
+                }}
               />
             </div>
           </div>

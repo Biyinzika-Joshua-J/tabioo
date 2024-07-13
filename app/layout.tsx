@@ -4,6 +4,8 @@ import './globals.css';
 import StoreProvider from '@/lib/state/StoreProvider';
 import SessionWrapper from '@/providers/session-provider';
 
+import { Toaster } from '@/components/ui/toaster';
+
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
@@ -22,6 +24,7 @@ export default function RootLayout({
         <StoreProvider>
           <SessionWrapper>{children}</SessionWrapper>
         </StoreProvider>
+        <Toaster />
       </body>
     </html>
   );

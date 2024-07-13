@@ -1,7 +1,69 @@
 'use server';
+import { auth } from '@/auth';
 import { createSchemaForm } from '@/schemas/forms/schemas';
 import z from 'zod';
+import prisma from '@/lib/prisma';
+import { permanentRedirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 
 export async function createSchema(formData: z.infer<typeof createSchemaForm>) {
-  console.log(formData);
+  const session = await auth();
+  const { name, about } = formData;
+
+  try {
+    await prisma.schema.create({
+      // @ts-ignore
+      data: {
+        name,
+        description: about,
+        numberOfTables: 0,
+        userId: session?.user?.id
+      }
+    });
+  } catch (error) {
+    return 'Error';
+  }
+
+  revalidatePath('/dashboard');
+  permanentRedirect('/dashboard');
+}
+
+export async function fetchSchemas() {
+  try {
+    const schemas = await prisma.schema.findMany({
+      orderBy: {
+        createdAt: 'desc'
+      },
+      select: {
+        name: true,
+        id: true,
+        description: true,
+        numberOfTables: true
+      }
+    });
+    return schemas;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function deleteSchema(id: number) {
+  try {
+    await prisma.schema.delete({
+      where: {
+        id
+      }
+    });
+  } catch (error) {
+    console.log('Error deleting schema');
+  }
+  revalidatePath('/dashboard');
+}
+
+export async function shareSchema(id: number) {
+  try {
+    // ...
+  } catch (error) {
+    console.log('An error occurred');
+  }
 }

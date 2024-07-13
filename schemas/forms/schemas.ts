@@ -12,14 +12,10 @@ export const createSchemaForm = z.object({
     })
     .max(100, {
       message: 'Schema bio should not exceed 100 characters.'
-    }),
-  database: z.string().min(2, {
-    message: 'Please select a database'
-  })
+    })
 });
 
 export const defaultValuesCreateSchemaForm = {
   name: '',
-  about: '',
-  database: ''
+  about: ''
 };

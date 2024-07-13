@@ -1,4 +1,3 @@
-'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -10,19 +9,22 @@ import { Plus } from 'lucide-react';
 import ServerPagination from '@/components/pagination/Pagination';
 import SearchSchemaInput from '@/components/forms/SearchSchemaInput';
 
+import { fetchSchemas } from '@/actions/schema/schema';
 import NoSchemaScreen from '@/components/no-data-screens/NoSchemaScreen';
+import AddSchemaButton from './AddSchemaButton';
 
-export default function page() {
+export default async function page() {
+  const schemas = await fetchSchemas();
+
+  if (!schemas) {
+    return <div>loading...</div>;
+  }
+
   return (
     <ScrollArea className="h-full">
       <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
         <div className="flex justify-end items-center">
-          <Button asChild>
-            <Link href={'/dashboard/schema/new'} className="flex items-center space-x-1">
-              <Plus height={18} />
-              <span> Add schema</span>
-            </Link>
-          </Button>
+          <AddSchemaButton />
         </div>
 
         <div className="py-6">
@@ -30,9 +32,15 @@ export default function page() {
         </div>
 
         <div className="flex flex-col space-y-8">
-          <SchemaCard />
-          <SchemaCard />
-          <SchemaCard />
+          {schemas.map((schema, idx) => (
+            <SchemaCard
+              key={schema.id}
+              id={schema.id}
+              name={schema.name}
+              tables={schema.numberOfTables}
+              description={schema.description}
+            />
+          ))}
         </div>
 
         <div className="pt-6">
