@@ -6,6 +6,7 @@ import { useAppDispatch } from '@/lib/state/hooks';
 import { setTables } from '@/lib/state/features/tablesSlice';
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ReactFlowProvider } from 'reactflow';
+import { fetchTablesInSchema } from '@/actions/schema/schema';
 
 const SchemaCreatePage = ({
   searchParams
@@ -25,8 +26,23 @@ const SchemaCreatePage = ({
   const dispatch = useAppDispatch();
 
   useEffect(() => {
+    async function fetchTablesData() {
+      if (schemaId) {
+        const tables = await fetchTablesInSchema(schemaId);
+
+        if (tables) {
+          dispatch(setTables({ tables }));
+        }
+      }
+    }
+    fetchTablesData();
+
+    // .. TODO: Do the same for the edges
+  }, [schemaId, dispatch]);
+
+  useEffect(() => {
     if (tables && tableEdges) {
-      dispatch(setTables({ tables }));
+      // dispatch(setTables({ tables }));
       dispatch(setTableEdges({ edges: tableEdges }));
     }
   }, [tables, tableEdges, dispatch]);

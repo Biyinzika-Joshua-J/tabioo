@@ -99,7 +99,6 @@ model Table {
   y Int
   schemaId String
   schema Schema @relation(fields: [schemaId], references: [id], onDelete: Cascade)
-  tableData Json
   row Row[]
   type String @default("table")
 }
