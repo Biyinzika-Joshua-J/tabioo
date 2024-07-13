@@ -29,6 +29,7 @@ export async function createSchema(formData: z.infer<typeof createSchemaForm>) {
 }
 
 export async function fetchSchemas() {
+  const session = await auth();
   try {
     const schemas = await prisma.schema.findMany({
       orderBy: {
@@ -39,6 +40,9 @@ export async function fetchSchemas() {
         id: true,
         description: true,
         numberOfTables: true
+      },
+      where: {
+        userId: session?.user?.id
       }
     });
     return schemas;
@@ -49,11 +53,6 @@ export async function fetchSchemas() {
 
 export async function deleteSchema(id: number) {
   try {
-    await prisma.schema.delete({
-      where: {
-        id
-      }
-    });
   } catch (error) {
     console.log('Error deleting schema');
   }
@@ -65,5 +64,41 @@ export async function shareSchema(id: number) {
     // ...
   } catch (error) {
     console.log('An error occurred');
+  }
+}
+
+export async function fetchTablesInSchema(schemaId: string) {
+  try {
+    const tables = await prisma.table.findMany({
+      where: {
+        schemaId
+      },
+      include: {
+        row: true
+      }
+    });
+
+    const result = tables.map((table) => ({
+      id: table.id,
+      position: { x: table.x, y: table.y },
+      data: {
+        id: table.id,
+        name: table.name,
+        rows: table.row.map((row) => ({
+          field: row.field,
+          type: row.type,
+          rowId: row.id,
+          sourceId: row.sourceId,
+          targetId: row.targetId
+        }))
+      },
+      type: table.type
+    }));
+
+    return result;
+  } catch (error) {
+    console.log('Could not fetch tables');
+  } finally {
+    await prisma.$disconnect();
   }
 }

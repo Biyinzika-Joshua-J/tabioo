@@ -7,7 +7,16 @@ import { setTables } from '@/lib/state/features/tablesSlice';
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ReactFlowProvider } from 'reactflow';
 
-const SchemaCreatePage = () => {
+const SchemaCreatePage = ({
+  searchParams
+}: {
+  searchParams: { [key: string]: string | undefined };
+}) => {
+  const schemaId = searchParams['id'] ?? '';
+
+  // Once we have the ID, we want to fetch some data...
+  //
+
   // will be fetching the data from the backend here
   const tables: any = tablesData.initialNodes;
   const tableEdges: any = tablesData.initialEdges;

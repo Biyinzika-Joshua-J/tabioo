@@ -53,7 +53,7 @@ const SchemaCard = ({ name, description, tables, id }: Props) => {
             </ToolTip>
 
             <Button asChild>
-              <Link href={`/create-schema/${id}`} target="_blank">
+              <Link href={`/schema?id=${id}`} target="_blank">
                 <FilePenLine height={18} />
                 <span className="ml-2">Edit Schema</span>
               </Link>
