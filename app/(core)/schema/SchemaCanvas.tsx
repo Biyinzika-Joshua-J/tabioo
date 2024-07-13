@@ -22,6 +22,7 @@ import { setTables, updateTablePosition } from '@/lib/state/features/tablesSlice
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ProviderState } from '@/lib/state/types';
 import './styles/canvas.css';
+import { updateTablePosition as changeTablePosition } from '@/actions/schema/table';
 
 const nodeTypes = {
   table: Table
@@ -48,6 +49,7 @@ function SchemaCanvas({ tableEdges }: Props) {
   const handleNodeDragStop = (event: any, node: Node) => {
     const tableId = node.id;
     dispatch(updateTablePosition({ tableId, position: node.position }));
+    changeTablePosition(tableId, node.position.x, node.position.y);
   };
 
   useEffect(() => {

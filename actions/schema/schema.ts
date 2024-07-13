@@ -51,7 +51,7 @@ export async function fetchSchemas() {
   }
 }
 
-export async function deleteSchema(id: number) {
+export async function deleteSchema(id: string) {
   try {
   } catch (error) {
     console.log('Error deleting schema');

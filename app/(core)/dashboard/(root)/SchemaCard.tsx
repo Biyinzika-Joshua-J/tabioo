@@ -17,7 +17,7 @@ import { truncateSentences } from '@/utils/text';
 import { deleteSchema } from '@/actions/schema/schema';
 
 interface Props {
-  id: number;
+  id: string;
   name: string;
   dateCreated?: string;
   dateUpdated?: string;

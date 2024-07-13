@@ -28,26 +28,30 @@ const tablesSlice = createSlice({
 
     updateFieldName: (
       state,
-      action: PayloadAction<{ newFieldName: string; rowIdx: number; tableId: string }>
+      action: PayloadAction<{ newFieldName: string; rowId: string; tableId: string }>
     ) => {
-      const { newFieldName, rowIdx, tableId } = action.payload;
+      const { newFieldName, rowId, tableId } = action.payload;
       const table = state.tables.find((table) => table.id === tableId);
 
-      if (table && table.data.rows[rowIdx]) {
-        table.data.rows[rowIdx].field = newFieldName;
+      const row = table?.data.rows.find((row) => row.rowId === rowId);
+
+      if (row) {
+        row.field = newFieldName;
       }
     },
 
     updateFieldType: (
       state,
-      action: PayloadAction<{ newFieldType: string; rowIdx: number; tableId: string }>
+      action: PayloadAction<{ newFieldType: string; rowId: string; tableId: string }>
     ) => {
-      const { newFieldType, rowIdx, tableId } = action.payload;
-      console.log(rowIdx);
+      const { newFieldType, rowId, tableId } = action.payload;
+
       const table = state.tables.find((table) => table.id === tableId);
 
-      if (table && table.data.rows[rowIdx]) {
-        table.data.rows[rowIdx].type = newFieldType;
+      const row = table?.data.rows.find((row) => row.rowId === rowId);
+
+      if (row) {
+        row.type = newFieldType;
       }
     },
 

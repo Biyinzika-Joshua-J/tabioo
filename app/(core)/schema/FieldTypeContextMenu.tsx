@@ -27,9 +27,10 @@ interface Props {
   tableId: string;
   rowIdx: number;
   classes?: string;
+  rowId: string;
 }
 
-const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes }: Props) => {
+const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId }: Props) => {
   const dispatch = useAppDispatch();
 
   const deleteRowHandler = () => {
@@ -50,7 +51,7 @@ const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes }: Props) => 
           </div>
 
           <div>
-            <FieldTypeChangeDialog tableId={tableId} rowIdx={rowIdx} />
+            <FieldTypeChangeDialog tableId={tableId} rowIdx={rowIdx} rowId={rowId} />
           </div>
         </ContextMenuContent>
       </ContextMenu>

@@ -19,7 +19,7 @@ const SchemaCreatePage = ({
   //
 
   // will be fetching the data from the backend here
-  const tables: any = tablesData.initialNodes;
+  // const tables: any = tablesData.initialNodes;
   const tableEdges: any = tablesData.initialEdges;
 
   // Add the tables and edges data to the redux store
@@ -33,6 +33,8 @@ const SchemaCreatePage = ({
         if (tables) {
           dispatch(setTables({ tables }));
         }
+      } else {
+        dispatch(setTables({ tables: [] }));
       }
     }
     fetchTablesData();
@@ -41,11 +43,11 @@ const SchemaCreatePage = ({
   }, [schemaId, dispatch]);
 
   useEffect(() => {
-    if (tables && tableEdges) {
+    if (tableEdges) {
       // dispatch(setTables({ tables }));
       dispatch(setTableEdges({ edges: tableEdges }));
     }
-  }, [tables, tableEdges, dispatch]);
+  }, [tableEdges, dispatch]);
 
   /* 
   Add a loading indicator if the data isn't yet fetched 

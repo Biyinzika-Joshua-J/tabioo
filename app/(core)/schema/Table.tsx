@@ -9,7 +9,6 @@ import {
   updateFieldName,
   updateFieldType,
   addRow,
-  updateTablePosition,
   deleteTable,
   deleteRow
 } from '@/lib/state/features/tablesSlice';
@@ -19,6 +18,11 @@ import Editable from '@/components/inputs/InlineEditableInput';
 import Menu from '@/components/context-menu/ContextMenu';
 import FieldTypeChangeDialog from './FieldTypeChangeDialog';
 import FieldTypeContextMenu from './FieldTypeContextMenu';
+import {
+  updateTableName as changeTableName,
+  updateRowFieldName,
+  updateRowFieldType
+} from '@/actions/schema/table';
 
 interface Props {
   name: string;
@@ -40,11 +44,13 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
 
   const changeTableNameHandler = (id: string, newName: string) => {
     dispatch(updateTableName({ newName, id }));
+    changeTableName(id, newName);
   };
 
-  const changeTableFieldNameHandler = (rowIdx: number, newFieldName: string) => {
+  const changeTableFieldNameHandler = (rowId: string, newFieldName: string) => {
     const tableId = id;
-    dispatch(updateFieldName({ newFieldName, rowIdx, tableId }));
+    dispatch(updateFieldName({ newFieldName, rowId, tableId }));
+    updateRowFieldName(rowId, newFieldName);
   };
 
   const tableContextMenu = [
@@ -52,15 +58,6 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
       value: 'Delete Table',
       method: () => {
         dispatch(deleteTable({ tableId: id }));
-      }
-    }
-  ];
-
-  const fieldContextMenu = [
-    {
-      value: 'Add foreign key',
-      method: () => {
-        alert('foreign key added...');
       }
     }
   ];
@@ -98,7 +95,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                 <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px] ">
                   <Editable
                     initialText={row.field}
-                    saveFunc={(text: string) => changeTableFieldNameHandler(idx, text)}
+                    saveFunc={(text: string) => changeTableFieldNameHandler(row.rowId, text)}
                     textStyles={'font-medium cursor-text'}
                   />
 
@@ -110,7 +107,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                   />
                 </td>
                 <td className=" font-medium relative">
-                  <FieldTypeContextMenu classes="px-4" tableId={id} rowIdx={idx}>
+                  <FieldTypeContextMenu classes="px-4" tableId={id} rowIdx={idx} rowId={row.rowId}>
                     {row.type}
                   </FieldTypeContextMenu>
                   <Handle
