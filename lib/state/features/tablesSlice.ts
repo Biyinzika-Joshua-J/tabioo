@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { TableT, EdgeT, ProviderState } from '../types';
 import { useAppSelector } from '../hooks';
+import { v4 as uuidv4 } from 'uuid';
 
 const initialState: { tables: TableT[] } = {
   tables: []
@@ -52,7 +53,10 @@ const tablesSlice = createSlice({
 
     addRow: (
       state,
-      action: PayloadAction<{ tableId: string; newRow: { field: string; type: string } }>
+      action: PayloadAction<{
+        tableId: string;
+        newRow: { field: string; type: string; rowId: string; sourceId: string; targetId: string };
+      }>
     ) => {
       const { tableId, newRow } = action.payload;
       const table = state.tables.find((table) => table.id === tableId);
@@ -73,7 +77,15 @@ const tablesSlice = createSlice({
         data: {
           id: newId,
           name: name,
-          rows: [{ field: 'id', type: 'bigint' }]
+          rows: [
+            {
+              field: 'id',
+              type: 'INT',
+              rowId: uuidv4(),
+              sourceId: `source-${uuidv4()}`,
+              targetId: `target-${uuidv4()}`
+            }
+          ]
         },
         type: 'table'
       };

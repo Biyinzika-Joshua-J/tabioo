@@ -4,7 +4,13 @@ export type TableT = {
   data: {
     id: string;
     name: string;
-    rows: { field: string; type: string }[];
+    rows: {
+      field: string;
+      type: string;
+      rowId: string;
+      sourceId: string;
+      targetId: string;
+    }[];
   };
   type: string;
 };
