@@ -13,8 +13,10 @@ import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
 import { addRow, updateFieldType } from '@/lib/state/features/tablesSlice';
 import FieldTypeSelector from './FieldTypeSelector';
 import { Button } from '@/components/ui/button';
-import { ProviderState } from '@/lib/state/types';
+import { EdgeTExtended, ProviderState } from '@/lib/state/types';
 import TableFieldSelector from './TableFieldSelector';
+import { v4 as uuidv4 } from 'uuid';
+import { addTableEdge } from '@/lib/state/features/edgesSlice';
 
 interface Props {
   tableId: string;
@@ -22,7 +24,10 @@ interface Props {
 }
 
 const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
-  const [fieldType, setFieldType] = useState('');
+  const [targetTableContents, setTargetTableContents] = useState({
+    targetTableId: null,
+    targetFieldId: null
+  });
   const [open, setOpen] = useState(false);
 
   /*
@@ -34,20 +39,40 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
       - type - const (smoothstep)
   */
 
-  const edge = {
-    id: 'e1-2',
-    source: tableId,
-    sourceHandle: 'posts_id-0-1',
-    target: '2',
-    targetHandle: 'plan-varchar(50)-2-2',
-    type: 'smoothstep'
-  };
-
   const dispatch = useAppDispatch();
 
-  const onFieldTypeChangeHandler = () => {
-    if (rowIdx != null && rowIdx >= 0) {
-      console.log('foreign key added');
+  const addForeignKeyHandler = () => {
+    if (targetTableContents) {
+      // add edge here
+      const edge: EdgeTExtended = {
+        id: uuidv4(),
+        source: tableId,
+
+        sourceHandle: '',
+
+        target: '',
+        targetHandle: '',
+
+        type: 'smoothstep'
+      };
+
+      edge.target = targetTableContents.targetTableId;
+      edge.targetHandle = targetTableContents.targetFieldId;
+
+      // add new row in the source table
+      const newRow = {
+        field: '_id',
+        type: 'INT',
+        rowId: uuidv4(),
+        sourceId: `source-${uuidv4()}`,
+        targetId: `target-${uuidv4()}`
+      };
+      dispatch(addRow({ tableId, newRow }));
+
+      edge.sourceHandle = newRow.sourceId;
+
+      // add edge to state
+      dispatch(addTableEdge({ edge }));
     }
   };
 
@@ -75,7 +100,7 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
             <div className="my-4">
               <TableFieldSelector
                 tableId={tableId}
-                setFieldType={(type: string) => setFieldType(type)}
+                setTargetTableContents={(contents: any) => setTargetTableContents(contents)}
               />
             </div>
           </div>
@@ -85,7 +110,7 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
             className="w-full"
             onClick={() => {
               setOpen(false);
-              onFieldTypeChangeHandler();
+              addForeignKeyHandler();
             }}
           >
             Save

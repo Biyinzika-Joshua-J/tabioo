@@ -14,6 +14,7 @@ import { addRow } from '@/lib/state/features/tablesSlice';
 import { Input } from '@/components/ui/input';
 import FieldTypeSelector from './FieldTypeSelector';
 import { Button } from '@/components/ui/button';
+import { v4 as uuidv4 } from 'uuid';
 
 interface Props {
   tableId: string;
@@ -26,7 +27,10 @@ const AddFieldDialog = ({ tableId }: Props) => {
 
   const dispatch = useAppDispatch();
 
-  const addRowToTable = (tableId: string, newRow: { field: string; type: string }) => {
+  const addRowToTable = (
+    tableId: string,
+    newRow: { field: string; type: string; rowId: string; sourceId: string; targetId: string }
+  ) => {
     dispatch(addRow({ tableId, newRow }));
   };
 
@@ -56,7 +60,13 @@ const AddFieldDialog = ({ tableId }: Props) => {
             onClick={() => {
               setOpen(false);
               setFieldName('');
-              addRowToTable(tableId, { field: fieldName, type: fieldType });
+              addRowToTable(tableId, {
+                field: fieldName,
+                type: fieldType,
+                rowId: uuidv4(),
+                sourceId: `source-${uuidv4()}`,
+                targetId: `target-${uuidv4()}`
+              });
             }}
           >
             Save

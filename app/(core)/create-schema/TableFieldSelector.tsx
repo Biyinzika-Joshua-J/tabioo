@@ -14,15 +14,27 @@ import { useAppSelector } from '@/lib/state/hooks';
 import { ProviderState } from '@/lib/state/types';
 
 interface Props {
-  setFieldType: (type: string) => void;
+  setTargetTableContents: (contents: any) => void;
   tableId: string;
 }
 
-const TableFieldSelector = ({ tableId, setFieldType }: Props) => {
+const TableFieldSelector = ({ tableId, setTargetTableContents }: Props) => {
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
+
+  const fieldSelectedHandler = (value: string) => {
+    const [targetTableId, targetFieldId] = value.split(',');
+    const table = tables.find((table: any) => table.id === targetTableId);
+    const row = table.data.rows.find((table: any) => table.targetId === targetFieldId);
+    const result = {
+      targetTableId,
+      targetFieldId
+    };
+    // console.log(row)
+    setTargetTableContents(result);
+  };
   return (
-    <Select onValueChange={(value) => setFieldType(value)}>
+    <Select onValueChange={fieldSelectedHandler}>
       <SelectTrigger className="w-full">
         <SelectValue placeholder="Select Table to reference" />
       </SelectTrigger>
@@ -34,7 +46,7 @@ const TableFieldSelector = ({ tableId, setFieldType }: Props) => {
               <SelectGroup key={`key-${idx}`}>
                 <SelectLabel>{table.data.name} Table</SelectLabel>
                 {table.data.rows.map((row: any, idx: number) => (
-                  <SelectItem key={`key-${idx}`} value={row.targetId}>
+                  <SelectItem key={`key-${idx}`} value={`${table.id},${row.targetId}`}>
                     {row.field}
                   </SelectItem>
                 ))}

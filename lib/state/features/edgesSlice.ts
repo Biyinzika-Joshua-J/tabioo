@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { EdgeT } from '../types';
+import { EdgeT, EdgeTExtended } from '../types';
 
-const initialState: { edges: EdgeT[] } = {
+const initialState: { edges: EdgeTExtended[] | EdgeT[] } = {
   edges: []
 };
 
@@ -13,8 +13,9 @@ const edgesSlice = createSlice({
       state.edges = action.payload.edges;
     },
 
-    addTableEdge: (state, action: PayloadAction<{ edges: EdgeT[] }>) => {
-      // ...
+    addTableEdge: (state, action: PayloadAction<{ edge: EdgeTExtended }>) => {
+      const { edge } = action.payload;
+      state.edges.push(edge);
     },
 
     removeTableEdge: (state, action: PayloadAction<{ edges: EdgeT[] }>) => {
@@ -23,5 +24,5 @@ const edgesSlice = createSlice({
   }
 });
 
-export const { setTableEdges } = edgesSlice.actions;
+export const { setTableEdges, addTableEdge, removeTableEdge } = edgesSlice.actions;
 export default edgesSlice.reducer;

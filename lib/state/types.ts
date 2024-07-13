@@ -9,10 +9,24 @@ export type TableT = {
   type: string;
 };
 
+type stringNull = string | null;
+
 export type EdgeT = {
-  id: string;
-  source: string;
-  target: string;
+  id: stringNull;
+  source: stringNull;
+  target: stringNull;
+};
+
+export type EdgeTExtended = {
+  id: stringNull;
+  source: stringNull;
+
+  sourceHandle: stringNull;
+
+  target: stringNull;
+  targetHandle: stringNull;
+
+  type: stringNull;
 };
 
 export type ProviderState = {
