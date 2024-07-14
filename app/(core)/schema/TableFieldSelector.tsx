@@ -23,12 +23,13 @@ const TableFieldSelector = ({ tableId, setTargetTableContents }: Props) => {
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
   const fieldSelectedHandler = (value: string) => {
-    const [targetTableId, targetFieldId] = value.split(',');
+    const [targetTableId, targetFieldId, targetTableName] = value.split(',');
     const table = tables.find((table: any) => table.id === targetTableId);
-    const row = table.data.rows.find((table: any) => table.targetId === targetFieldId);
+    // const row = table.data.rows.find((table: any) => table.targetId === targetFieldId);
     const result = {
       targetTableId,
-      targetFieldId
+      targetFieldId,
+      targetTableName
     };
     // console.log(row)
     setTargetTableContents(result);
@@ -46,7 +47,10 @@ const TableFieldSelector = ({ tableId, setTargetTableContents }: Props) => {
               <SelectGroup key={`key-${idx}`}>
                 <SelectLabel>{table.data.name} Table</SelectLabel>
                 {table.data.rows.map((row: any, idx: number) => (
-                  <SelectItem key={`key-${idx}`} value={`${table.id},${row.targetId}`}>
+                  <SelectItem
+                    key={`key-${idx}`}
+                    value={`${table.id},${row.targetId},${table.data.name}`}
+                  >
                     {row.field}
                   </SelectItem>
                 ))}

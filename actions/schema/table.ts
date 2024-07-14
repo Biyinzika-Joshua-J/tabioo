@@ -2,6 +2,7 @@
 
 import prisma from '@/lib/prisma';
 import { TableT } from '@/lib/state/types';
+import { revalidatePath } from 'next/cache';
 
 export async function addRowToTable(tableId: string, newRow: Row) {
   try {
@@ -55,6 +56,7 @@ export async function createNewTable(schemaId: string, newTableData: TableT, tab
       });
 
       await addRowToTable(id, row);
+      revalidatePath('/dashboard');
     }
   } catch (error) {
     console.log(error);

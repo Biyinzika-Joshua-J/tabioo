@@ -16,6 +16,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { ProviderState, TableT } from '@/lib/state/types';
 import { createNewTable as addNewTable } from '@/actions/schema/table';
 import { useSearchParams } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 
 const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
   const searchParams = useSearchParams();
@@ -53,16 +54,14 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
     };
 
     dispatch(addTable({ newTable }));
-    if (schemaId.length > 0) {
+    if (schemaId) {
       addNewTable(schemaId, newTable, tables.length);
     }
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Button className="rounded-full">{children}</Button>
-      </DialogTrigger>
+      <DialogTrigger>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Create table</DialogTitle>

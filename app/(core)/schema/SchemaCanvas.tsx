@@ -28,12 +28,7 @@ const nodeTypes = {
   table: Table
 };
 
-interface Props {
-  //tables: any;
-  tableEdges: any;
-}
-
-function SchemaCanvas({ tableEdges }: Props) {
+function SchemaCanvas() {
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
   // @ts-ignore

@@ -17,6 +17,9 @@ import { EdgeTExtended, ProviderState } from '@/lib/state/types';
 import TableFieldSelector from './TableFieldSelector';
 import { v4 as uuidv4 } from 'uuid';
 import { addTableEdge } from '@/lib/state/features/edgesSlice';
+import { addEdge } from '@/actions/schema/edge';
+import { useSearchParams } from 'next/navigation';
+import { addRowToTable } from '@/actions/schema/table';
 
 interface Props {
   tableId: string;
@@ -24,11 +27,18 @@ interface Props {
 }
 
 const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
+  const searchParams = useSearchParams();
+  const schemaId = searchParams.get('id') ?? '';
+
   const [targetTableContents, setTargetTableContents] = useState({
     targetTableId: null,
-    targetFieldId: null
+    targetFieldId: null,
+    targetTableName: null
   });
   const [open, setOpen] = useState(false);
+
+  // @ts-ignore
+  const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
   /*
       - unique id of the edge // - will be, sourcetableid-targettableid
@@ -56,12 +66,13 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
         type: 'smoothstep'
       };
 
-      edge.target = targetTableContents.targetTableId;
-      edge.targetHandle = targetTableContents.targetFieldId;
+      edge.target = targetTableContents.targetTableId!;
+      edge.targetHandle = targetTableContents.targetFieldId!;
+      const targetTableName = targetTableContents.targetTableName!;
 
       // add new row in the source table
       const newRow = {
-        field: '_id',
+        field: `${targetTableName}_id`,
         type: 'INT',
         rowId: uuidv4(),
         sourceId: `source-${uuidv4()}`,
@@ -73,6 +84,11 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
 
       // add edge to state
       dispatch(addTableEdge({ edge }));
+
+      if (schemaId) {
+        addRowToTable(tableId, newRow);
+        addEdge(edge, schemaId);
+      }
     }
   };
 

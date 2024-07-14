@@ -7,6 +7,7 @@ import { setTables } from '@/lib/state/features/tablesSlice';
 import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ReactFlowProvider } from 'reactflow';
 import { fetchTablesInSchema } from '@/actions/schema/schema';
+import { fetchEdgesInSchema } from '@/actions/schema/edge';
 
 const SchemaCreatePage = ({
   searchParams
@@ -18,10 +19,6 @@ const SchemaCreatePage = ({
   // Once we have the ID, we want to fetch some data...
   //
 
-  // will be fetching the data from the backend here
-  // const tables: any = tablesData.initialNodes;
-  const tableEdges: any = tablesData.initialEdges;
-
   // Add the tables and edges data to the redux store
   const dispatch = useAppDispatch();
 
@@ -29,25 +26,24 @@ const SchemaCreatePage = ({
     async function fetchTablesData() {
       if (schemaId) {
         const tables = await fetchTablesInSchema(schemaId);
+        const edges = await fetchEdgesInSchema(schemaId);
 
         if (tables) {
           dispatch(setTables({ tables }));
         }
+
+        if (edges) {
+          dispatch(setTableEdges({ edges }));
+        }
       } else {
         dispatch(setTables({ tables: [] }));
+        dispatch(setTableEdges({ edges: [] }));
       }
     }
     fetchTablesData();
 
     // .. TODO: Do the same for the edges
   }, [schemaId, dispatch]);
-
-  useEffect(() => {
-    if (tableEdges) {
-      // dispatch(setTables({ tables }));
-      dispatch(setTableEdges({ edges: tableEdges }));
-    }
-  }, [tableEdges, dispatch]);
 
   /* 
   Add a loading indicator if the data isn't yet fetched 
@@ -59,7 +55,7 @@ const SchemaCreatePage = ({
   return (
     <div className="h-screen w-screen relative">
       <ReactFlowProvider>
-        <SchemaCanvas tableEdges={tableEdges} />
+        <SchemaCanvas />
       </ReactFlowProvider>
     </div>
   );

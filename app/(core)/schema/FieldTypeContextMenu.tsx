@@ -31,9 +31,10 @@ interface Props {
   rowIdx: number;
   classes?: string;
   rowId: string;
+  name: string;
 }
 
-const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId }: Props) => {
+const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId, name }: Props) => {
   const searchParams = useSearchParams();
   const schemaId = searchParams.get('id') ?? '';
 

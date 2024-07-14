@@ -99,13 +99,12 @@ const SchemaCard = ({ name, description, tables, id }: Props) => {
         <CardFooter>
           <div className="flex flex-row items-center space-x-2">
             <div className="flex flex-row items-center space-x-2">
-              <Postgresql />
-              <span>PostgreSQL</span>
-            </div>
-
-            <div className="flex flex-row items-center space-x-2">
               <Table />
-              <span>{`${tables}`} Tables</span>
+              <span>
+                {tables === 0 && 'No tables in schema'}
+                {tables === 1 && `${tables} Table`}
+                {tables > 1 && `${tables} Tables`}
+              </span>
             </div>
           </div>
         </CardFooter>

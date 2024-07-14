@@ -44,9 +44,6 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
-  const [currentRowIdx, setCurrentRowIdx] = useState<number | null>(null);
-  const [isTypeChangeDialogOpen, setIsTypeChangeDialogOpen] = useState(false);
-
   const dispatch = useAppDispatch();
 
   const changeTableNameHandler = (id: string, newName: string) => {
@@ -117,7 +114,13 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                   />
                 </td>
                 <td className=" font-medium relative">
-                  <FieldTypeContextMenu classes="px-4" tableId={id} rowIdx={idx} rowId={row.rowId}>
+                  <FieldTypeContextMenu
+                    classes="px-4"
+                    tableId={id}
+                    rowIdx={idx}
+                    rowId={row.rowId}
+                    name={name}
+                  >
                     {row.type}
                   </FieldTypeContextMenu>
                   <Handle

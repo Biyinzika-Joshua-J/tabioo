@@ -15,7 +15,7 @@ export type TableT = {
   type: string;
 };
 
-type stringNull = string | null;
+type stringNull = string;
 
 export type EdgeT = {
   id: stringNull;
