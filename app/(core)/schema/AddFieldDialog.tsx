@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import FieldTypeSelector from './FieldTypeSelector';
 import { Button } from '@/components/ui/button';
 import { v4 as uuidv4 } from 'uuid';
+import { addRowToTable as updateTableWithNewRow } from '@/actions/schema/table';
 
 interface Props {
   tableId: string;
@@ -32,6 +33,9 @@ const AddFieldDialog = ({ tableId }: Props) => {
     newRow: { field: string; type: string; rowId: string; sourceId: string; targetId: string }
   ) => {
     dispatch(addRow({ tableId, newRow }));
+    const { field, rowId, sourceId, targetId, type } = newRow;
+    const res = updateTableWithNewRow(tableId, { field, type, sourceId, targetId, rowId });
+    console.log(res);
   };
 
   return (
@@ -63,9 +67,9 @@ const AddFieldDialog = ({ tableId }: Props) => {
               addRowToTable(tableId, {
                 field: fieldName,
                 type: fieldType,
-                rowId: uuidv4(),
-                sourceId: `source-${uuidv4()}`,
-                targetId: `target-${uuidv4()}`
+                rowId: `${uuidv4()}-${tableId}`,
+                sourceId: `source-${uuidv4()}-${tableId}`,
+                targetId: `target-${uuidv4()}-${tableId}`
               });
             }}
           >

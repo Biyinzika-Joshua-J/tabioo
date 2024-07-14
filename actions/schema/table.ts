@@ -76,3 +76,31 @@ export async function updateRowFieldType(rowId: string, newFieldType: string) {
     console.log(error);
   }
 }
+
+type Row = {
+  field: string;
+  type: string;
+  rowId: string;
+  sourceId: string;
+  targetId: string;
+};
+
+export async function addRowToTable(tableId: string, newRow: Row) {
+  try {
+    const { field, rowId, sourceId, targetId, type } = newRow;
+    const row = await prisma.row.create({
+      data: {
+        field,
+        type,
+        sourceId,
+        targetId,
+        tableId,
+        id: rowId
+      }
+    });
+
+    return row;
+  } catch (error) {
+    console.log(error);
+  }
+}
