@@ -23,7 +23,7 @@ export async function addRowToTable(tableId: string, newRow: Row) {
   }
 }
 
-export async function createNewTable(schemaId: string, newTableData: TableT) {
+export async function createNewTable(schemaId: string, newTableData: TableT, tablesCount: number) {
   try {
     const {
       data: { id, name, rows },
@@ -44,6 +44,16 @@ export async function createNewTable(schemaId: string, newTableData: TableT) {
     const row = rows[0];
 
     if (table) {
+      // update schema table count whenever a new table is added OR deleted
+      await prisma.schema.update({
+        data: {
+          numberOfTables: tablesCount + 1
+        },
+        where: {
+          id: schemaId
+        }
+      });
+
       await addRowToTable(id, row);
     }
   } catch (error) {

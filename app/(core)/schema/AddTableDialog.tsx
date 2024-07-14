@@ -9,16 +9,19 @@ import {
   DialogTrigger
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useAppDispatch } from '@/lib/state/hooks';
+import { useAppDispatch, useAppSelector } from '@/lib/state/hooks';
 import { addTable } from '@/lib/state/features/tablesSlice';
 import { Input } from '@/components/ui/input';
 import { v4 as uuidv4 } from 'uuid';
-import { TableT } from '@/lib/state/types';
+import { ProviderState, TableT } from '@/lib/state/types';
 import { createNewTable as addNewTable } from '@/actions/schema/table';
 import { useSearchParams } from 'next/navigation';
 
 const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
   const searchParams = useSearchParams();
+
+  // @ts-ignore
+  const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
   const schemaId = searchParams.get('id') ?? '';
 
@@ -51,7 +54,7 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
 
     dispatch(addTable({ newTable }));
     if (schemaId.length > 0) {
-      addNewTable(schemaId, newTable);
+      addNewTable(schemaId, newTable, tables.length);
     }
   };
 
