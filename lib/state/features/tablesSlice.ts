@@ -69,30 +69,9 @@ const tablesSlice = createSlice({
       }
     },
 
-    addTable: (
-      state,
-      action: PayloadAction<{ name: string; position: { x: number; y: number } }>
-    ) => {
-      const { name, position } = action.payload;
-      const newId = (state.tables.length + 1).toString();
-      const newTable: TableT = {
-        id: newId,
-        position: position,
-        data: {
-          id: newId,
-          name: name,
-          rows: [
-            {
-              field: 'id',
-              type: 'INT',
-              rowId: uuidv4(),
-              sourceId: `source-${uuidv4()}`,
-              targetId: `target-${uuidv4()}`
-            }
-          ]
-        },
-        type: 'table'
-      };
+    addTable: (state, action: PayloadAction<{ newTable: TableT }>) => {
+      const { newTable } = action.payload;
+
       state.tables.push(newTable);
     },
 

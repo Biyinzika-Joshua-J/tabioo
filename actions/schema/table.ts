@@ -1,9 +1,51 @@
 'use server';
 
 import prisma from '@/lib/prisma';
+import { TableT } from '@/lib/state/types';
 
-export async function createNewTable() {
+export async function addRowToTable(tableId: string, newRow: Row) {
   try {
+    const { field, rowId, sourceId, targetId, type } = newRow;
+    const row = await prisma.row.create({
+      data: {
+        field,
+        type,
+        sourceId,
+        targetId,
+        tableId,
+        id: rowId
+      }
+    });
+
+    return row;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function createNewTable(schemaId: string, newTableData: TableT) {
+  try {
+    const {
+      data: { id, name, rows },
+      position,
+      type
+    } = newTableData;
+
+    const table = await prisma.table.create({
+      data: {
+        name,
+        x: position.x,
+        y: position.y,
+        id,
+        schemaId
+      }
+    });
+
+    const row = rows[0];
+
+    if (table) {
+      await addRowToTable(id, row);
+    }
   } catch (error) {
     console.log(error);
   }
@@ -85,22 +127,8 @@ type Row = {
   targetId: string;
 };
 
-export async function addRowToTable(tableId: string, newRow: Row) {
-  try {
-    const { field, rowId, sourceId, targetId, type } = newRow;
-    const row = await prisma.row.create({
-      data: {
-        field,
-        type,
-        sourceId,
-        targetId,
-        tableId,
-        id: rowId
-      }
-    });
-
-    return row;
-  } catch (error) {
-    console.log(error);
-  }
-}
+/*
+  delete table action
+  -- delete edges as well
+  delete row
+*/

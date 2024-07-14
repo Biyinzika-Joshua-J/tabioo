@@ -12,8 +12,16 @@ import { Button } from '@/components/ui/button';
 import { useAppDispatch } from '@/lib/state/hooks';
 import { addTable } from '@/lib/state/features/tablesSlice';
 import { Input } from '@/components/ui/input';
+import { v4 as uuidv4 } from 'uuid';
+import { TableT } from '@/lib/state/types';
+import { createNewTable as addNewTable } from '@/actions/schema/table';
+import { useSearchParams } from 'next/navigation';
 
 const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
+  const searchParams = useSearchParams();
+
+  const schemaId = searchParams.get('id') ?? '';
+
   const [tableName, setTableName] = useState('');
 
   const [open, setOpen] = useState(false);
@@ -21,7 +29,30 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useAppDispatch();
 
   const createNewTable = (name: string) => {
-    dispatch(addTable({ name, position: { x: 0, y: 0 } }));
+    const tableId = uuidv4();
+    const newTable: TableT = {
+      id: tableId,
+      position: { x: 0, y: 0 },
+      data: {
+        id: tableId,
+        name: name,
+        rows: [
+          {
+            field: 'id',
+            type: 'INT',
+            rowId: `${uuidv4()}-${tableId}`,
+            sourceId: `source-${uuidv4()}-${tableId}`,
+            targetId: `target-${uuidv4()}-${tableId}`
+          }
+        ]
+      },
+      type: 'table'
+    };
+
+    dispatch(addTable({ newTable }));
+    if (schemaId.length > 0) {
+      addNewTable(schemaId, newTable);
+    }
   };
 
   return (
