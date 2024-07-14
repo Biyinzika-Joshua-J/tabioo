@@ -21,8 +21,9 @@ import FieldTypeContextMenu from './FieldTypeContextMenu';
 import {
   updateTableName as changeTableName,
   updateRowFieldName,
-  updateRowFieldType
+  deleteTable as deleteTableFromDB
 } from '@/actions/schema/table';
+import { useSearchParams } from 'next/navigation';
 
 interface Props {
   name: string;
@@ -37,6 +38,12 @@ interface Props {
 }
 
 const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
+  const searchParams = useSearchParams();
+  const schemaId = searchParams.get('id') ?? '';
+
+  // @ts-ignore
+  const { tables } = useAppSelector<ProviderState>((state) => state.tables);
+
   const [currentRowIdx, setCurrentRowIdx] = useState<number | null>(null);
   const [isTypeChangeDialogOpen, setIsTypeChangeDialogOpen] = useState(false);
 
@@ -58,6 +65,9 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
       value: 'Delete Table',
       method: () => {
         dispatch(deleteTable({ tableId: id }));
+        if (schemaId) {
+          deleteTableFromDB(id, tables.length, schemaId);
+        }
       }
     }
   ];

@@ -21,6 +21,9 @@ import {
 
 import React from 'react';
 import AddForeignKeyDialog from './AddForeignKeyDialog';
+import { deleteRow as deleteTableRow } from '@/actions/schema/table';
+import { useSearchParams } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 
 interface Props {
   children: React.ReactNode;
@@ -31,10 +34,18 @@ interface Props {
 }
 
 const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId }: Props) => {
+  const searchParams = useSearchParams();
+  const schemaId = searchParams.get('id') ?? '';
+
   const dispatch = useAppDispatch();
 
   const deleteRowHandler = () => {
     dispatch(deleteRow({ tableId, rowIdx }));
+
+    if (schemaId) {
+      deleteTableRow(rowId);
+      revalidatePath('/dashboard');
+    }
   };
 
   return (

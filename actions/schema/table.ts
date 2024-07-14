@@ -142,3 +142,44 @@ type Row = {
   -- delete edges as well
   delete row
 */
+
+export async function deleteTable(tableId: string, tableCount: number, schemaId: string) {
+  try {
+    // edges will automatically be deleted - CASCADE effect
+    const table = await prisma.table.delete({
+      where: {
+        id: tableId
+      }
+    });
+
+    // decrement schema tables
+
+    if (table) {
+      await prisma.schema.update({
+        where: {
+          id: schemaId
+        },
+        data: {
+          numberOfTables: tableCount - 1
+        }
+      });
+    }
+
+    return table;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function deleteRow(rowId: string) {
+  try {
+    const row = await prisma.row.delete({
+      where: {
+        id: rowId
+      }
+    });
+    return row;
+  } catch (error) {
+    console.log(error);
+  }
+}
