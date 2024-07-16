@@ -12,9 +12,10 @@ import { Button } from '@/components/ui/button';
 import { FilePenLine, Share, Trash2, Table } from 'lucide-react';
 import Link from 'next/link';
 import ToolTip from '@/components/shared/ToolTip';
-import Postgresql from '@/components/database-icons/Postgresql';
 import { truncateSentences } from '@/utils/text';
 import { deleteSchema } from '@/actions/schema/schema';
+import ShareSchemaDialog from './ShareSchemaDialog';
+import SchemaCardConextMenu from './SchemaCardContextMenu';
 
 interface Props {
   id: string;
@@ -34,30 +35,16 @@ const SchemaCard = ({ name, description, tables, id }: Props) => {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>{name}</CardTitle>
           <div className="flex flex-row items-center space-x-2">
-            <ToolTip
-              content="Delete schema"
-              onClickHandler={async () => {
-                await deleteSchema(id);
-              }}
-            >
-              <Trash2 height={18} />
-            </ToolTip>
-
-            <ToolTip
-              content="Share your schema with others"
-              onClickHandler={() => {
-                alert(id);
-              }}
-            >
-              <Share height={18} />
-            </ToolTip>
-
             <Button asChild>
               <Link href={`/schema?id=${id}`} target="_blank">
                 <FilePenLine height={18} />
                 <span className="ml-2">Edit Schema</span>
               </Link>
             </Button>
+
+            <div>
+              <SchemaCardConextMenu schemaId={id} />
+            </div>
           </div>
         </CardHeader>
         <CardContent>

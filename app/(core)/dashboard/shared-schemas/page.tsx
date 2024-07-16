@@ -3,15 +3,44 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import BreadCrumb from '@/components/breadcrumb';
+import { fetchSharedLinks } from '@/actions/schema/share';
+import { auth } from '@/auth';
+import SharedSchemaCard from './SharedSchemaCard';
 
 const breadcrumbItems = [{ title: 'Shared schemas', link: '/dashboard/shared-schemas' }];
 
-export default function page() {
+export default async function SharedSchemas() {
+  const session = await auth();
+  if (!session?.user?.id) return <div>Please login</div>;
+  const schemas = await fetchSharedLinks(session?.user?.id);
+
+  if (!schemas) return <div>Loading...</div>;
+
   return (
     <ScrollArea className="h-full">
       <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
         <BreadCrumb items={breadcrumbItems} />
-        Share schema
+        <div>
+          {schemas.length > 0 && <div>form</div>}
+
+          <div className="flex flex-col space-y-8">
+            {schemas.length > 0 &&
+              schemas.map((schema, idx) => (
+                <SharedSchemaCard
+                  key={schema.id}
+                  id={schema.id}
+                  views={schema.views}
+                  url={schema.url}
+                  name={schema.schema.name}
+                  canEdit={schema.canEdit}
+                />
+              ))}
+
+            {schemas.length === 0 && <div>No Shared Schemas</div>}
+          </div>
+
+          {schemas.length > 0 && <div>Pagination</div>}
+        </div>
       </div>
     </ScrollArea>
   );

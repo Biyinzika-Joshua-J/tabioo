@@ -1,4 +1,6 @@
 'use client';
+import React from 'react';
+
 import {
   ContextMenu,
   ContextMenuContent,
@@ -9,17 +11,6 @@ import { deleteRow } from '@/lib/state/features/tablesSlice';
 import { useAppDispatch } from '@/lib/state/hooks';
 import FieldTypeChangeDialog from './FieldTypeChangeDialog';
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter
-} from '@/components/ui/dialog';
-
-import React from 'react';
 import AddForeignKeyDialog from './AddForeignKeyDialog';
 import { deleteRow as deleteTableRow } from '@/actions/schema/table';
 import { useSearchParams } from 'next/navigation';

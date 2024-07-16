@@ -22,6 +22,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   schema Schema[]
+  share Share[]
 }
  
 model Account {
@@ -90,6 +91,7 @@ model Schema {
   userId String
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   numberOfTables Int
+  share Share[]
 }
 
 model Table {
@@ -131,4 +133,15 @@ model Edge {
   sourceHandle String @default("")
   targetHandle String @default("")
   type String @default("smoothstep") 
+}
+
+model Share {
+  id String @id @default(cuid())
+  schemaId String
+  schema Schema @relation(fields: [schemaId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  url String
+  canEdit Boolean
+  views Int @default(0)
 }

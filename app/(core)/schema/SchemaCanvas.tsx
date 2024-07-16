@@ -23,12 +23,15 @@ import { setTableEdges } from '@/lib/state/features/edgesSlice';
 import { ProviderState } from '@/lib/state/types';
 import './styles/canvas.css';
 import { updateTablePosition as changeTablePosition } from '@/actions/schema/table';
+import { useSearchParams } from 'next/navigation';
 
 const nodeTypes = {
   table: Table
 };
 
 function SchemaCanvas() {
+  const searchParams = useSearchParams();
+  const schemaId = searchParams.get('id') ?? '';
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
   // @ts-ignore
@@ -44,7 +47,9 @@ function SchemaCanvas() {
   const handleNodeDragStop = (event: any, node: Node) => {
     const tableId = node.id;
     dispatch(updateTablePosition({ tableId, position: node.position }));
-    changeTablePosition(tableId, node.position.x, node.position.y);
+    if (schemaId) {
+      changeTablePosition(tableId, node.position.x, node.position.y);
+    }
   };
 
   useEffect(() => {

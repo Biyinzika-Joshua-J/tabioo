@@ -5,14 +5,15 @@ interface Props {
   content: string;
   children: React.ReactNode;
   onClickHandler?: () => void;
+  classes?: string;
 }
 
-const ToolTip = ({ content, children, onClickHandler }: Props) => {
+const ToolTip = ({ content, children, onClickHandler, classes }: Props) => {
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger
-          className="border-primary border-2 px-2 py-2 rounded-md"
+          className={`border-primary border-2 px-2 py-2 rounded-md ${classes && classes}`}
           onClick={onClickHandler}
         >
           {children}

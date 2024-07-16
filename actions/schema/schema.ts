@@ -53,6 +53,13 @@ export async function fetchSchemas() {
 
 export async function deleteSchema(id: string) {
   try {
+    const schema = await prisma.schema.delete({
+      where: {
+        id
+      }
+    });
+    revalidatePath('/dashboard');
+    return schema;
   } catch (error) {
     console.log('Error deleting schema');
   }
