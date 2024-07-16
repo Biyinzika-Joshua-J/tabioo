@@ -14,6 +14,7 @@ import { addRow, updateFieldType } from '@/lib/state/features/tablesSlice';
 import FieldTypeSelector from './FieldTypeSelector';
 import { Button } from '@/components/ui/button';
 import { updateRowFieldType } from '@/actions/schema/table';
+import { useSearchParams } from 'next/navigation';
 
 interface Props {
   tableId: string;
@@ -24,13 +25,17 @@ interface Props {
 const FieldTypeChangeDialog = ({ tableId, rowIdx, rowId }: Props) => {
   const [fieldType, setFieldType] = useState('');
   const [open, setOpen] = useState(false);
+  const searchParams = useSearchParams();
+  const schemaId = searchParams.get('id') ?? '';
 
   const dispatch = useAppDispatch();
 
   const onFieldTypeChangeHandler = () => {
     if (rowIdx != null && rowIdx >= 0) {
       dispatch(updateFieldType({ tableId, newFieldType: fieldType, rowId }));
-      updateRowFieldType(rowId, fieldType);
+      if (schemaId) {
+        updateRowFieldType(rowId, fieldType);
+      }
     }
   };
 

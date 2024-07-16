@@ -50,13 +50,17 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
 
   const changeTableNameHandler = (id: string, newName: string) => {
     dispatch(updateTableName({ newName, id }));
-    changeTableName(id, newName);
+    if (schemaId) {
+      changeTableName(id, newName);
+    }
   };
 
   const changeTableFieldNameHandler = (rowId: string, newFieldName: string) => {
     const tableId = id;
     dispatch(updateFieldName({ newFieldName, rowId, tableId }));
-    updateRowFieldName(rowId, newFieldName);
+    if (schemaId) {
+      updateRowFieldName(rowId, newFieldName);
+    }
   };
 
   const tableContextMenu = [

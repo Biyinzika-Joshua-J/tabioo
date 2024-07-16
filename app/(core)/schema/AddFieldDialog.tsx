@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { v4 as uuidv4 } from 'uuid';
 import { addRowToTable as updateTableWithNewRow } from '@/actions/schema/table';
 import { boolean } from 'zod';
+import { useSearchParams } from 'next/navigation';
 
 interface Props {
   tableId: string;
@@ -26,6 +27,9 @@ const AddFieldDialog = ({ tableId }: Props) => {
   const [fieldName, setFieldName] = useState('');
   const [fieldType, setFieldType] = useState('');
   const [open, setOpen] = useState(false);
+
+  const searchParams = useSearchParams();
+  const schemaId = searchParams.get('id') ?? '';
 
   const dispatch = useAppDispatch();
 
@@ -43,8 +47,9 @@ const AddFieldDialog = ({ tableId }: Props) => {
   ) => {
     dispatch(addRow({ tableId, newRow }));
     const { field, rowId, sourceId, targetId, type } = newRow;
-    const res = updateTableWithNewRow(tableId, { field, type, sourceId, targetId, rowId });
-    console.log(res);
+    if (schemaId) {
+      const res = updateTableWithNewRow(tableId, { field, type, sourceId, targetId, rowId });
+    }
   };
 
   return (
