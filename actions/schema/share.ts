@@ -83,3 +83,37 @@ export async function updateSharedLinkPermissions(sharedLinkId: string, value: b
     console.log(error);
   }
 }
+
+export async function updateViewCount(sharedLinkId: string) {
+  try {
+    await prisma.share.update({
+      data: {
+        views: {
+          increment: 1
+        }
+      },
+      where: {
+        id: sharedLinkId
+      }
+    });
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function retreiveSharedLinkDetails(sharedLinkId: string) {
+  try {
+    const link = await prisma.share.findUnique({
+      where: {
+        id: sharedLinkId
+      },
+      select: {
+        canEdit: true
+      }
+    });
+
+    return link;
+  } catch (error) {
+    console.log(error);
+  }
+}

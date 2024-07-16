@@ -46,6 +46,11 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
+  // @ts-ignore
+  const shared: any = useAppSelector<ProviderState>((state) => state.shared);
+
+  console.log(shared);
+
   const dispatch = useAppDispatch();
 
   const changeTableNameHandler = (id: string, newName: string) => {
@@ -81,15 +86,34 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
       draggable
       onDragStart={() => console.log('I have been draged')}
     >
-      <Menu menuItems={tableContextMenu}>
-        <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
-          <Editable
-            initialText={name}
-            saveFunc={(text: string) => changeTableNameHandler(id, text)}
-            textStyles={'font-bold cursor-text'}
-          />
+      {shared.canEdit && (
+        <Menu menuItems={tableContextMenu}>
+          <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+            <Editable
+              initialText={name}
+              saveFunc={(text: string) => changeTableNameHandler(id, text)}
+              textStyles={'font-bold cursor-text'}
+            />
+          </div>
+        </Menu>
+      )}
+      {shared.canEdit === false && (
+        <div className="bg-[#ddd] font-bold  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+          {name}
         </div>
-      </Menu>
+      )}
+
+      {!shared.shared && (
+        <Menu menuItems={tableContextMenu}>
+          <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+            <Editable
+              initialText={name}
+              saveFunc={(text: string) => changeTableNameHandler(id, text)}
+              textStyles={'font-bold cursor-text'}
+            />
+          </div>
+        </Menu>
+      )}
       <div className="">
         <table className="min-w-52 w-full">
           {/* <Handle type="target" position={Position.Right} style={{ background: '#A9A9A9' }} /> */}
@@ -103,11 +127,22 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
             {rows.map((row, idx) => (
               <tr className="border-black border-[1px]" key={`${row.rowId}`}>
                 <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px] ">
-                  <Editable
-                    initialText={row.field}
-                    saveFunc={(text: string) => changeTableFieldNameHandler(row.rowId, text)}
-                    textStyles={'font-medium cursor-text'}
-                  />
+                  {shared.canEdit && (
+                    <Editable
+                      initialText={row.field}
+                      saveFunc={(text: string) => changeTableFieldNameHandler(row.rowId, text)}
+                      textStyles={'font-medium cursor-text'}
+                    />
+                  )}
+                  {shared.canEdit === false && <span className="px-4">{row.field}</span>}
+
+                  {!shared.shared && (
+                    <Editable
+                      initialText={row.field}
+                      saveFunc={(text: string) => changeTableFieldNameHandler(row.rowId, text)}
+                      textStyles={'font-medium cursor-text'}
+                    />
+                  )}
 
                   {row.hasSourceHandle && (
                     <Handle
@@ -119,15 +154,30 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                   )}
                 </td>
                 <td className=" font-medium relative">
-                  <FieldTypeContextMenu
-                    classes="px-4"
-                    tableId={id}
-                    rowIdx={idx}
-                    rowId={row.rowId}
-                    name={name}
-                  >
-                    {row.type}
-                  </FieldTypeContextMenu>
+                  {shared.canEdit && (
+                    <FieldTypeContextMenu
+                      classes="px-4"
+                      tableId={id}
+                      rowIdx={idx}
+                      rowId={row.rowId}
+                      name={name}
+                    >
+                      {row.type}
+                    </FieldTypeContextMenu>
+                  )}
+                  {shared.canEdit === false && <span className="px-4">{row.type}</span>}
+
+                  {!shared.shared && (
+                    <FieldTypeContextMenu
+                      classes="px-4"
+                      tableId={id}
+                      rowIdx={idx}
+                      rowId={row.rowId}
+                      name={name}
+                    >
+                      {row.type}
+                    </FieldTypeContextMenu>
+                  )}
 
                   {row.hasTargetHandle && (
                     <Handle
@@ -143,7 +193,8 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
           </tbody>
         </table>
 
-        <AddFieldDialog tableId={id} />
+        {shared.canEdit && <AddFieldDialog tableId={id} />}
+        {!shared.shared && <AddFieldDialog tableId={id} />}
       </div>
     </div>
   );

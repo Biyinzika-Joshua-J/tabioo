@@ -24,6 +24,8 @@ import { ProviderState } from '@/lib/state/types';
 import './styles/canvas.css';
 import { updateTablePosition as changeTablePosition } from '@/actions/schema/table';
 import { useSearchParams } from 'next/navigation';
+import { retreiveSharedLinkDetails, updateViewCount } from '@/actions/schema/share';
+import { updateSharedStatus } from '@/lib/state/features/sharedSlice';
 
 const nodeTypes = {
   table: Table
@@ -32,6 +34,11 @@ const nodeTypes = {
 function SchemaCanvas() {
   const searchParams = useSearchParams();
   const schemaId = searchParams.get('id') ?? '';
+  const shared = searchParams.get('shared') ?? '';
+
+  // @ts-ignore
+  const sharedState: any = useAppSelector<ProviderState>((state) => state.shared);
+
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
   // @ts-ignore
@@ -47,8 +54,15 @@ function SchemaCanvas() {
   const handleNodeDragStop = (event: any, node: Node) => {
     const tableId = node.id;
     dispatch(updateTablePosition({ tableId, position: node.position }));
-    if (schemaId) {
-      changeTablePosition(tableId, node.position.x, node.position.y);
+
+    if (sharedState.shared) {
+      if (schemaId && sharedState.canEdit) {
+        changeTablePosition(tableId, node.position.x, node.position.y);
+      }
+    } else {
+      if (schemaId) {
+        changeTablePosition(tableId, node.position.x, node.position.y);
+      }
     }
   };
 
@@ -58,6 +72,22 @@ function SchemaCanvas() {
       setEdges(edgesData);
     }
   }, [setNodes, tables, edgesData, setEdges]);
+
+  useEffect(() => {
+    async function updateViews() {
+      if (shared) {
+        updateViewCount(shared);
+        const link = await retreiveSharedLinkDetails(shared);
+
+        if (link?.canEdit) {
+          dispatch(updateSharedStatus({ shared: true, canEdit: true }));
+        } else if (link?.canEdit === false) {
+          dispatch(updateSharedStatus({ shared: true, canEdit: false }));
+        }
+      }
+    }
+    updateViews();
+  }, []);
 
   const onConnect = useCallback(
     (params: any) => setEdges((eds) => addEdge(params, eds)),

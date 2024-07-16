@@ -2,13 +2,15 @@ import { configureStore } from '@reduxjs/toolkit';
 import userSlice from './features/userSlice';
 import tablesSlice from './features/tablesSlice';
 import edgesSlice from './features/edgesSlice';
+import sharedSlice from './features/sharedSlice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       user: userSlice,
       tables: tablesSlice,
-      edges: edgesSlice
+      edges: edgesSlice,
+      shared: sharedSlice
     }
   });
 };

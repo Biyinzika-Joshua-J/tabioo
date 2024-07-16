@@ -45,4 +45,8 @@ export type ProviderState = {
   };
   tables: TableT[];
   edges: EdgeT[];
+  shared: {
+    shared: boolean | null;
+    canEdit: boolean | null;
+  };
 };
