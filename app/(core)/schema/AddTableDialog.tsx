@@ -45,8 +45,10 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
             field: 'id',
             type: 'INT',
             rowId: `${uuidv4()}-${tableId}`,
-            sourceId: `source-${uuidv4()}-${tableId}`,
-            targetId: `target-${uuidv4()}-${tableId}`
+            sourceId: `source-${uuidv4()}`,
+            targetId: `target-${uuidv4()}`,
+            hasSourceHandle: false,
+            hasTargetHandle: false
           }
         ]
       },

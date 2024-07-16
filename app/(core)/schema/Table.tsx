@@ -34,6 +34,8 @@ interface Props {
     rowId: string;
     sourceId: string;
     targetId: string;
+    hasSourceHandle: boolean;
+    hasTargetHandle: boolean;
   }[];
 }
 
@@ -95,10 +97,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
           </thead>
           <tbody className="w-full">
             {rows.map((row, idx) => (
-              <tr
-                className="border-black border-[1px]"
-                key={`key-${name}-${idx}-${row.field}-${row.type}`}
-              >
+              <tr className="border-black border-[1px]" key={`${row.rowId}`}>
                 <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px] ">
                   <Editable
                     initialText={row.field}
@@ -106,12 +105,14 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                     textStyles={'font-medium cursor-text'}
                   />
 
-                  <Handle
-                    type="source"
-                    position={Position.Left}
-                    style={{ display: 'block', background: '#000' }}
-                    id={`${row.sourceId}`}
-                  />
+                  {row.hasSourceHandle && (
+                    <Handle
+                      type="source"
+                      position={Position.Left}
+                      style={{ display: 'block', background: '#000' }}
+                      id={`${row.sourceId}`}
+                    />
+                  )}
                 </td>
                 <td className=" font-medium relative">
                   <FieldTypeContextMenu
@@ -123,12 +124,15 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                   >
                     {row.type}
                   </FieldTypeContextMenu>
-                  <Handle
-                    type="target"
-                    position={Position.Right}
-                    style={{ display: 'block', background: '#000' }}
-                    id={`${row.targetId}`}
-                  />
+
+                  {row.hasTargetHandle && (
+                    <Handle
+                      type="target"
+                      position={Position.Right}
+                      style={{ display: 'block', background: '#000' }}
+                      id={`${row.targetId}`}
+                    />
+                  )}
                 </td>
               </tr>
             ))}

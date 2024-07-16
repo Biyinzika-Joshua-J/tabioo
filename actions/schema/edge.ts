@@ -7,6 +7,14 @@ export async function fetchEdgesInSchema(schemaId: string) {
     const edges = prisma.edge.findMany({
       where: {
         schemaId
+      },
+      select: {
+        id: true,
+        source: true,
+        sourceHandle: true,
+        target: true,
+        targetHandle: true,
+        type: true
       }
     });
     return edges;
@@ -15,7 +23,12 @@ export async function fetchEdgesInSchema(schemaId: string) {
   }
 }
 
-export async function addEdge(edge: EdgeTExtended, schemaId: string) {
+export async function addEdge(
+  edge: EdgeTExtended,
+  schemaId: string,
+  tableId: string,
+  rowId: string
+) {
   try {
     const { id, source, sourceHandle, target, targetHandle } = edge;
 
@@ -23,10 +36,12 @@ export async function addEdge(edge: EdgeTExtended, schemaId: string) {
       data: {
         id,
         source,
-        sourceId: sourceHandle,
+        sourceHandle,
         target,
-        targetId: targetHandle,
-        schemaId
+        targetHandle,
+        schemaId,
+        tableId,
+        rowId
       }
     });
 

@@ -10,6 +10,8 @@ export type TableT = {
       rowId: string;
       sourceId: string;
       targetId: string;
+      hasSourceHandle: boolean;
+      hasTargetHandle: boolean;
     }[];
   };
   type: string;

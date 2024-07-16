@@ -15,6 +15,38 @@ export async function addRowToTable(tableId: string, newRow: Row) {
         targetId,
         tableId,
         id: rowId
+        // hasSourceHandle: true,
+      }
+    });
+
+    return row;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+// FE - Foreign key
+export async function addFERowToTable(tableId: string, newRow: Row, targetRowId: string) {
+  try {
+    const { field, rowId, sourceId, targetId, type } = newRow;
+    const row = await prisma.row.create({
+      data: {
+        field,
+        type,
+        sourceId,
+        targetId,
+        tableId,
+        id: rowId,
+        hasSourceHandle: true
+      }
+    });
+
+    const targetRow = await prisma.row.update({
+      where: {
+        id: targetRowId
+      },
+      data: {
+        hasTargetHandle: true
       }
     });
 

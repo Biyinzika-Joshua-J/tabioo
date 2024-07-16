@@ -89,7 +89,9 @@ export async function fetchTablesInSchema(schemaId: string) {
           type: row.type,
           rowId: row.id,
           sourceId: row.sourceId,
-          targetId: row.targetId
+          targetId: row.targetId,
+          hasTargetHandle: row.hasTargetHandle,
+          hasSourceHandle: row.hasSourceHandle
         }))
       },
       type: table.type

@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
 import { EdgeT, EdgeTExtended } from '../types';
+import { updateRowSourceAndTarget } from './tablesSlice';
 
 const initialState: { edges: EdgeTExtended[] | EdgeT[] } = {
   edges: []
@@ -26,3 +27,14 @@ const edgesSlice = createSlice({
 
 export const { setTableEdges, addTableEdge, removeTableEdge } = edgesSlice.actions;
 export default edgesSlice.reducer;
+
+// Async thunk to access and update state from another slice
+/*
+export const updateTableRow = createAsyncThunk(
+  'edges/updateTablesData',
+  async (params:any, { getState, dispatch }) => {
+    
+    dispatch(updateRowSourceAndTarget());
+  }
+);
+*/

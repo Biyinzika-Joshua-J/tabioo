@@ -55,20 +55,6 @@ const tablesSlice = createSlice({
       }
     },
 
-    addRow: (
-      state,
-      action: PayloadAction<{
-        tableId: string;
-        newRow: { field: string; type: string; rowId: string; sourceId: string; targetId: string };
-      }>
-    ) => {
-      const { tableId, newRow } = action.payload;
-      const table = state.tables.find((table) => table.id === tableId);
-      if (table) {
-        table.data.rows.push(newRow);
-      }
-    },
-
     addTable: (state, action: PayloadAction<{ newTable: TableT }>) => {
       const { newTable } = action.payload;
 
@@ -103,6 +89,76 @@ const tablesSlice = createSlice({
       if (table && rowIdx >= 0 && rowIdx < table.data.rows.length) {
         table.data.rows = table.data.rows.filter((_, index) => index !== rowIdx);
       }
+    },
+
+    addRow: (
+      state,
+      action: PayloadAction<{
+        tableId: string;
+        newRow: {
+          field: string;
+          type: string;
+          rowId: string;
+          sourceId: string;
+          targetId: string;
+          hasTargetHandle: boolean;
+          hasSourceHandle: boolean;
+        };
+      }>
+    ) => {
+      const { tableId, newRow } = action.payload;
+      const table = state.tables.find((table) => table.id === tableId);
+      if (table) {
+        table.data.rows.push({
+          ...newRow
+        });
+      }
+    },
+
+    updateRowSourceAndTarget: (
+      state,
+      action: PayloadAction<{
+        source: string;
+        target: string;
+        sourceRowId: string;
+        targetRowId: string;
+      }>
+    ) => {
+      const { source, target, sourceRowId, targetRowId } = action.payload;
+
+      // Find source and target tables
+      const sourceTable = state.tables.find((table) => table.id === source);
+      const targetTable = state.tables.find((table) => table.id === target);
+
+      // Debug logs for initial state and action payload
+      // console.log('Initial state:', JSON.stringify(state.tables));
+      // console.log('Action payload:', action.payload);
+
+      if (sourceTable && targetTable) {
+        // Find source and target rows
+        const sourceRow = sourceTable.data.rows.find((row) => row.rowId === sourceRowId);
+        const targetRow = targetTable.data.rows.find((row) => row.rowId === targetRowId);
+
+        // Debug logs for source and target tables and rows
+        // console.log('Source table:', JSON.stringify(sourceTable));
+        // console.log('Target table:', JSON.stringify(targetTable));
+        // console.log('Source row:', JSON.stringify(sourceRow));
+        // console.log('Target row:', JSON.stringify(targetRow));
+
+        if (targetRow) {
+          // Update source and target rows
+          // sourceRow.hasSourceHandle = true;
+          targetRow.hasTargetHandle = true;
+          console.log('Target row updated:', JSON.stringify(targetRow));
+        } else {
+          console.warn('Source row or target row not found');
+        }
+      } else {
+        console.warn('Source table or target table not found');
+      }
+
+      // Debug log for final state
+      // console.log('Updated state:', JSON.stringify(state.tables));
     }
   }
 });
@@ -117,6 +173,7 @@ export const {
   updateTablePosition,
   deleteAllTables,
   deleteTable,
-  deleteRow
+  deleteRow,
+  updateRowSourceAndTarget
 } = tablesSlice.actions;
 export default tablesSlice.reducer;

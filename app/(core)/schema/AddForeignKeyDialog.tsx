@@ -10,7 +10,11 @@ import {
   DialogFooter
 } from '@/components/ui/dialog';
 import { useAppSelector, useAppDispatch } from '@/lib/state/hooks';
-import { addRow, updateFieldType } from '@/lib/state/features/tablesSlice';
+import {
+  addRow,
+  updateFieldType,
+  updateRowSourceAndTarget
+} from '@/lib/state/features/tablesSlice';
 import FieldTypeSelector from './FieldTypeSelector';
 import { Button } from '@/components/ui/button';
 import { EdgeTExtended, ProviderState } from '@/lib/state/types';
@@ -19,21 +23,23 @@ import { v4 as uuidv4 } from 'uuid';
 import { addTableEdge } from '@/lib/state/features/edgesSlice';
 import { addEdge } from '@/actions/schema/edge';
 import { useSearchParams } from 'next/navigation';
-import { addRowToTable } from '@/actions/schema/table';
+import { addFERowToTable, addRowToTable } from '@/actions/schema/table';
+// import { updateTableRow } from '@/lib/state/features/edgesSlice';
 
 interface Props {
   tableId: string;
-  rowIdx: number | null;
+  rowId: string;
 }
 
-const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
+const AddForeignKeyDialog = ({ tableId, rowId }: Props) => {
   const searchParams = useSearchParams();
   const schemaId = searchParams.get('id') ?? '';
 
   const [targetTableContents, setTargetTableContents] = useState({
     targetTableId: null,
     targetFieldId: null,
-    targetTableName: null
+    targetTableName: null,
+    targetRowId: null
   });
   const [open, setOpen] = useState(false);
 
@@ -57,12 +63,9 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
       const edge: EdgeTExtended = {
         id: uuidv4(),
         source: tableId,
-
         sourceHandle: '',
-
         target: '',
         targetHandle: '',
-
         type: 'smoothstep'
       };
 
@@ -76,7 +79,9 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
         type: 'INT',
         rowId: uuidv4(),
         sourceId: `source-${uuidv4()}`,
-        targetId: `target-${uuidv4()}`
+        targetId: `target-${uuidv4()}`,
+        hasSourceHandle: true,
+        hasTargetHandle: false
       };
       dispatch(addRow({ tableId, newRow }));
 
@@ -84,10 +89,26 @@ const AddForeignKeyDialog = ({ tableId, rowIdx }: Props) => {
 
       // add edge to state
       dispatch(addTableEdge({ edge }));
+      // TODO: Edit row target attributes
+      dispatch(
+        updateRowSourceAndTarget({
+          source: tableId,
+          target: targetTableContents.targetTableId!,
+          sourceRowId: newRow.sourceId,
+          targetRowId: targetTableContents.targetRowId!
+        })
+      );
 
       if (schemaId) {
-        addRowToTable(tableId, newRow);
-        addEdge(edge, schemaId);
+        // addRowToTable(tableId, newRow)
+        addFERowToTable(tableId, newRow, targetTableContents.targetRowId!);
+        addEdge(edge, schemaId, tableId, newRow.rowId);
+
+        // update edge rows
+        // - need access to the source row and target row
+        // - change both source and target values to true
+        // - Note: when a row is deleted, ensure we update the values
+        // do the updates on both the client and server
       }
     }
   };

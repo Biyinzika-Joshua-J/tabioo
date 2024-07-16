@@ -59,7 +59,7 @@ const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId, name 
           <ContextMenuItem onClick={deleteRowHandler}>Delete Field</ContextMenuItem>
 
           <div>
-            <AddForeignKeyDialog tableId={tableId} rowIdx={rowIdx} />
+            <AddForeignKeyDialog tableId={tableId} rowId={rowId} />
           </div>
 
           <div>
