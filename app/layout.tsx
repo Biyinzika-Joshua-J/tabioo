@@ -6,6 +6,8 @@ import SessionWrapper from '@/providers/session-provider';
 
 import { Toaster } from '@/components/ui/toaster';
 
+import { FeedbackWidget } from '@/components/feedback/Widget';
+
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
@@ -20,11 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${inter.className} relative`}>
         <StoreProvider>
           <SessionWrapper>{children}</SessionWrapper>
         </StoreProvider>
         <Toaster />
+        <FeedbackWidget />
       </body>
     </html>
   );
