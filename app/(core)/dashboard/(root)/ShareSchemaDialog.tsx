@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { useSession } from 'next-auth/react';
 import { createShareLink } from '@/actions/schema/share';
 import { v4 as uuid4 } from 'uuid';
+import { getRootUrl } from '@/utils/url';
 
 interface Props {
   schemaId: string;
@@ -28,7 +29,8 @@ const ShareSchemaDialog = ({ schemaId }: Props) => {
   const { data } = useSession();
   const userId = data?.user?.id;
   const shareSchemaLinkId = uuid4();
-  const text = `http://localhost:3000/schema?id=${schemaId}&shared=${shareSchemaLinkId}`;
+  const url = getRootUrl();
+  const text = `${url}/schema?id=${schemaId}&shared=${shareSchemaLinkId}`;
 
   const saveSharedLinkHandler = async () => {
     if (!userId) return;

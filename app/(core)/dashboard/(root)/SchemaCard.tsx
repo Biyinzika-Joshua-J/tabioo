@@ -16,6 +16,8 @@ import { truncateSentences } from '@/utils/text';
 import { deleteSchema } from '@/actions/schema/schema';
 import ShareSchemaDialog from './ShareSchemaDialog';
 import SchemaCardConextMenu from './SchemaCardContextMenu';
+import { usePathname } from 'next/navigation';
+import { getRootUrl } from '@/utils/url';
 
 interface Props {
   id: string;
@@ -29,6 +31,7 @@ interface Props {
 const SchemaCard = ({ name, description, tables, id }: Props) => {
   const [seeMore, setSeeMore] = useState(false);
   const descriptionTextLimit = 30;
+
   return (
     <>
       <Card className="w-full">

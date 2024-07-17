@@ -87,7 +87,7 @@ function SchemaCanvas() {
       }
     }
     updateViews();
-  }, []);
+  }, [dispatch, shared]);
 
   const onConnect = useCallback(
     (params: any) => setEdges((eds) => addEdge(params, eds)),
