@@ -137,9 +137,9 @@ model Edge {
 
 model Share {
   id String @id @default(cuid())
-  schemaId String
+  schemaId String 
   schema Schema @relation(fields: [schemaId], references: [id], onDelete: Cascade)
-  userId String
+  userId String 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   url String
   canEdit Boolean
