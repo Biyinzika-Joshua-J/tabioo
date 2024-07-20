@@ -12,13 +12,35 @@ import SearchSchemaInput from '@/components/forms/SearchSchemaInput';
 import { fetchSchemas } from '@/actions/schema/schema';
 import NoSchemaScreen from '@/components/no-data-screens/NoSchemaScreen';
 import AddSchemaButton from './AddSchemaButton';
+import SchemaCardSkeleton from '@/components/skeletons/SchemaCardSkeleton';
 
 export default async function page() {
   const schemas = await fetchSchemas();
 
   if (!schemas) {
-    return <div>loading...</div>;
+    return (
+      <ScrollArea className="h-full">
+        <div className="flex flex-col flex-1 space-y-8 p-4 pt-6 md:p-8">
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+        </div>
+      </ScrollArea>
+    );
   }
+
+  if (schemas.length === 0)
+    return (
+      <NoSchemaScreen
+        redirectUrl={'/dashboard/schema/new'}
+        heading={'No schemas'}
+        subheading={'Create a schema now'}
+        buttonText={'Create schema'}
+      />
+    );
 
   return (
     <ScrollArea className="h-full">

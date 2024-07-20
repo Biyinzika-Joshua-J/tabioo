@@ -48,7 +48,7 @@ export function FeedbackContentStep({
           <ArrowLeft weight="bold" w-4 h-4 />
         </button>
 
-        <span className="text-xl leading-6 flex items-center gap-2 mt-2">
+        <span className="text-xl leading-6 flex items-center gap-2 mt-2 text-accent">
           <Image
             src={feedbackTypeData.image.source}
             alt={feedbackTypeData.image.alt}
