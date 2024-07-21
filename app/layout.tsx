@@ -8,6 +8,8 @@ import { Toaster } from '@/components/ui/toaster';
 
 import { FeedbackWidget } from '@/components/feedback/Widget';
 
+import { GoogleAnalytics } from '@next/third-parties/google';
+
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
@@ -28,6 +30,7 @@ export default function RootLayout({
         </StoreProvider>
         <Toaster />
         <FeedbackWidget />
+        <GoogleAnalytics gaId="G-Q660LBPVVS" />
       </body>
     </html>
   );

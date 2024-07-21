@@ -86,7 +86,7 @@ export async function deleteSharedLink(sharedLinkId: string) {
     revalidatePath('/dashboard/shared-schemas');
     return link;
   } catch (error) {
-    console.log(error);
+    return false;
   }
 }
 

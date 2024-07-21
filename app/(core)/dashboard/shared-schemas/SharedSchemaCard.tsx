@@ -17,6 +17,7 @@ import { deleteSchema } from '@/actions/schema/schema';
 import CopyToClipBoard from '@/components/forms/CopyToClipBoard';
 import { Switch } from '@/components/ui/switch';
 import { deleteSharedLink, updateSharedLinkPermissions } from '@/actions/schema/share';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Props {
   id: string;
@@ -27,6 +28,8 @@ interface Props {
 }
 
 const SharedSchemaCard = ({ name, id, views, url, canEdit }: Props) => {
+  const { toast } = useToast();
+
   const [switchValue, setSwitchValue] = useState(canEdit);
 
   const switchHandler = async (value: boolean) => {
@@ -41,7 +44,24 @@ const SharedSchemaCard = ({ name, id, views, url, canEdit }: Props) => {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>{name}</CardTitle>
           <div className="flex flex-row items-center space-x-2">
-            <Button onClick={() => deleteSharedLink(id)} className="flex items-center space-x-2">
+            <Button
+              onClick={async () => {
+                const schema = await deleteSharedLink(id);
+                if (schema) {
+                  toast({
+                    title: 'Link has been deleted successfully',
+                    description: ''
+                  });
+                } else {
+                  toast({
+                    title: 'Error ocurred while deleting link. Please try again.',
+                    description: '',
+                    variant: 'destructive'
+                  });
+                }
+              }}
+              className="flex items-center space-x-2"
+            >
               <Trash2 height={15} />
               <span>Delete link</span>
             </Button>
