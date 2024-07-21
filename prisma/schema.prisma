@@ -144,4 +144,5 @@ model Share {
   url String
   canEdit Boolean
   views Int @default(0)
+  createdAt DateTime @default(now())
 }

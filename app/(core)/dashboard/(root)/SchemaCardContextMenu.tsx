@@ -12,6 +12,7 @@ import {
 import { EllipsisVertical, Share, Trash2 } from 'lucide-react';
 import { deleteSchema } from '@/actions/schema/schema';
 import ShareSchemaDialog from './ShareSchemaDialog';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Props {
   children?: React.ReactNode;
@@ -19,6 +20,8 @@ interface Props {
 }
 
 const SchemaCardConextMenu = ({ children, schemaId }: Props) => {
+  const { toast } = useToast();
+
   return (
     <div className="w-full h-full">
       <DropdownMenu>
@@ -33,7 +36,21 @@ const SchemaCardConextMenu = ({ children, schemaId }: Props) => {
           </div>
           <DropdownMenuItem
             className="flex space-x-2 items-center cursor-pointer"
-            onClick={() => deleteSchema(schemaId)}
+            onClick={async () => {
+              const schema = await deleteSchema(schemaId);
+              if (schema) {
+                toast({
+                  title: 'Schema has been deleted successfully',
+                  description: ''
+                });
+              } else {
+                toast({
+                  title: 'Error ocurred while deleting schema. Please try again.',
+                  description: '',
+                  variant: 'destructive'
+                });
+              }
+            }}
           >
             <span>
               <Trash2 height={15} />

@@ -14,6 +14,9 @@ const NoSchemaScreen = ({ redirectUrl, heading, subheading, buttonText }: Props)
   return (
     <div className="flex justify-center items-center h-full w-full">
       <div className="flex flex-col items-center space-y-2">
+        <div className="flex justify-center items-center">
+          <Database />
+        </div>
         <h2 className="font-bold text-xl">{heading}</h2>
         <p>{subheading}</p>
         <Button asChild>

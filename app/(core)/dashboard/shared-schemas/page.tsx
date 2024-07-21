@@ -8,13 +8,27 @@ import { auth } from '@/auth';
 import SharedSchemaCard from './SharedSchemaCard';
 import NoSchemaScreen from '@/components/no-data-screens/NoSchemaScreen';
 import SchemaCardSkeleton from '@/components/skeletons/SchemaCardSkeleton';
+import { redirect } from 'next/navigation';
+import ServerPagination from '@/components/pagination/Pagination';
 
 const breadcrumbItems = [{ title: 'Shared schemas', link: '/dashboard/shared-schemas' }];
 
-export default async function SharedSchemas() {
+export default async function SharedSchemas({
+  searchParams
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
+  const page = searchParams?.page ?? '1';
+
   const session = await auth();
-  if (!session?.user?.id) return <div>Please login</div>;
-  const schemas = await fetchSharedLinks(session?.user?.id);
+  if (!session?.user?.id) return redirect('sign-in');
+
+  // @ts-ignore
+  const {
+    links: schemas,
+    totalPages,
+    currentPage
+  } = await fetchSharedLinks(session?.user?.id, Number(page));
 
   if (!schemas)
     return (
@@ -45,11 +59,11 @@ export default async function SharedSchemas() {
       <div className="flex-1 space-y-4 p-4 pt-6 md:p-8 h-full">
         <BreadCrumb items={breadcrumbItems} />
         <div>
-          {schemas.length > 0 && <div>form</div>}
+          {/*schemas.length > 0 && <div>form</div> */}
 
-          <div className="flex flex-col space-y-8 h-full">
+          <div className="flex flex-col space-y-8 h-full pt-10">
             {schemas.length > 0 &&
-              schemas.map((schema, idx) => (
+              schemas.map((schema: any) => (
                 <SharedSchemaCard
                   key={schema.id}
                   id={schema.id}
@@ -61,7 +75,15 @@ export default async function SharedSchemas() {
               ))}
           </div>
 
-          {schemas.length > 0 && <div>Pagination</div>}
+          <div className="pt-6">
+            {totalPages > 1 && (
+              <ServerPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                url_prefix="dashboard/shared-schemas"
+              />
+            )}
+          </div>
         </div>
       </div>
     </ScrollArea>

@@ -13,9 +13,21 @@ import { fetchSchemas } from '@/actions/schema/schema';
 import NoSchemaScreen from '@/components/no-data-screens/NoSchemaScreen';
 import AddSchemaButton from './AddSchemaButton';
 import SchemaCardSkeleton from '@/components/skeletons/SchemaCardSkeleton';
+import { redirect } from 'next/navigation';
+import { auth } from '@/auth';
 
-export default async function page() {
-  const schemas = await fetchSchemas();
+export default async function DashboardPage({
+  searchParams
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
+  const session = await auth();
+
+  const page = searchParams?.page ?? '1';
+
+  if (!session?.user?.id) return redirect('sign-in');
+
+  const { schemas, currentPage, totalCount, totalPages } = await fetchSchemas(Number(page));
 
   if (!schemas) {
     return (
@@ -49,11 +61,13 @@ export default async function page() {
           <AddSchemaButton />
         </div>
 
-        <div className="py-6">
+        {/*  
+       <div className="py-6">
           <SearchSchemaInput />
         </div>
+        */}
 
-        <div className="flex flex-col space-y-8">
+        <div className="flex flex-col space-y-8 pt-10">
           {schemas.map((schema, idx) => (
             <SchemaCard
               key={schema.id}
@@ -66,7 +80,13 @@ export default async function page() {
         </div>
 
         <div className="pt-6">
-          <ServerPagination currentPage={1} totalPages={20} url_prefix="dashboard" />
+          {totalPages > 1 && (
+            <ServerPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              url_prefix="dashboard"
+            />
+          )}
         </div>
       </div>
     </ScrollArea>

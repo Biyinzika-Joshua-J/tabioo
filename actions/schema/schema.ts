@@ -11,7 +11,7 @@ export async function createSchema(formData: z.infer<typeof createSchemaForm>) {
   const { name, about } = formData;
 
   try {
-    await prisma.schema.create({
+    const schema = await prisma.schema.create({
       // @ts-ignore
       data: {
         name,
@@ -20,17 +20,24 @@ export async function createSchema(formData: z.infer<typeof createSchemaForm>) {
         userId: session?.user?.id
       }
     });
+    revalidatePath('/dashboard');
+    return schema;
   } catch (error) {
-    return 'Error';
+    return false;
   }
-
-  revalidatePath('/dashboard');
-  permanentRedirect('/dashboard');
 }
 
-export async function fetchSchemas() {
+export async function fetchSchemas(page = 1) {
   const session = await auth();
+  const pageSize = 10;
+
   try {
+    const totalCount = await prisma.schema.count({
+      where: {
+        userId: session?.user?.id
+      }
+    });
+
     const schemas = await prisma.schema.findMany({
       orderBy: {
         createdAt: 'desc'
@@ -43,11 +50,20 @@ export async function fetchSchemas() {
       },
       where: {
         userId: session?.user?.id
-      }
+      },
+      skip: (page - 1) * pageSize,
+      take: pageSize
     });
-    return schemas;
+
+    return {
+      schemas,
+      totalCount,
+      totalPages: Math.ceil(totalCount / pageSize),
+      currentPage: page
+    };
   } catch (error) {
     console.log(error);
+    throw new Error('Error fetching schemas');
   }
 }
 
@@ -61,9 +77,8 @@ export async function deleteSchema(id: string) {
     revalidatePath('/dashboard');
     return schema;
   } catch (error) {
-    console.log('Error deleting schema');
+    return false;
   }
-  revalidatePath('/dashboard');
 }
 
 export async function shareSchema(id: number) {

@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
+import { useState } from 'react';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -18,9 +19,19 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '../ui/textarea';
 import DatabaseSelect from './DatabaseSelect';
 import { createSchema } from '@/actions/schema/schema';
+import { useToast } from '../ui/use-toast';
 import { createSchemaForm, defaultValuesCreateSchemaForm } from '@/schemas/forms/schemas';
+import { revalidatePath } from 'next/cache';
+import { useRouter } from 'next/navigation';
+import { useFormState } from 'react-dom';
 
 export function CreateSchemaForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { toast } = useToast();
+
+  const router = useRouter();
+
   // 1. Define your form.
   const form = useForm<z.infer<typeof createSchemaForm>>({
     resolver: zodResolver(createSchemaForm),
@@ -31,10 +42,24 @@ export function CreateSchemaForm() {
 
   // 2. Define a submit handler.
 
-  function onSubmit(values: z.infer<typeof createSchemaForm>) {
-    createSchema(values);
-    form.reset();
-    // if successful, redirect user to the schema page
+  async function onSubmit(values: z.infer<typeof createSchemaForm>) {
+    setIsSubmitting(true);
+    const schema = await createSchema(values);
+    setIsSubmitting(false);
+    if (schema) {
+      toast({
+        title: 'Schema has been created successfully',
+        description: ''
+      });
+      form.reset();
+      router.push('/dashboard');
+    } else {
+      toast({
+        title: 'Error ocurred while creating schema. Please try again.',
+        description: '',
+        variant: 'destructive'
+      });
+    }
   }
 
   return (
@@ -92,7 +117,7 @@ export function CreateSchemaForm() {
           />
         </div>
         <Button type="submit" disabled={!form.formState.isValid || form.formState.isSubmitting}>
-          Submit
+          {isSubmitting ? 'Creating schema...' : 'Create schema'}
         </Button>
       </form>
     </Form>

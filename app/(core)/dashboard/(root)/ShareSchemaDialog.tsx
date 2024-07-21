@@ -18,12 +18,14 @@ import { useSession } from 'next-auth/react';
 import { createShareLink } from '@/actions/schema/share';
 import { v4 as uuid4 } from 'uuid';
 import { getRootUrl } from '@/utils/url';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Props {
   schemaId: string;
 }
 
 const ShareSchemaDialog = ({ schemaId }: Props) => {
+  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [canEdit, setCanEdit] = useState(false);
   const { data } = useSession();
@@ -40,6 +42,18 @@ const ShareSchemaDialog = ({ schemaId }: Props) => {
       canEdit
     });
     setOpen(false);
+    if (link) {
+      toast({
+        title: 'Share link has been saved',
+        description: ''
+      });
+    } else {
+      toast({
+        title: 'Error ocurred while creating a share link. Please try again.',
+        description: '',
+        variant: 'destructive'
+      });
+    }
     return link;
   };
 

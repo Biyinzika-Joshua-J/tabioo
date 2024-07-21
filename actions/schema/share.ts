@@ -2,8 +2,18 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 
-export async function fetchSharedLinks(userId: string) {
+export async function fetchSharedLinks(userId: string, page = 1) {
+  const pageSize = 10;
+
   try {
+    // Fetch the total count of shared links for the user
+    const totalCount = await prisma.share.count({
+      where: {
+        userId
+      }
+    });
+
+    // Fetch the paginated shared links
     const links = await prisma.share.findMany({
       select: {
         id: true,
@@ -18,11 +28,23 @@ export async function fetchSharedLinks(userId: string) {
       },
       where: {
         userId
-      }
+      },
+      orderBy: {
+        createdAt: 'desc'
+      },
+      skip: (page - 1) * pageSize,
+      take: pageSize
     });
-    return links;
+
+    return {
+      links,
+      totalCount,
+      totalPages: Math.ceil(totalCount / pageSize),
+      currentPage: page
+    };
   } catch (error) {
     console.log(error);
+    // throw new Error('Error fetching shared links');
   }
 }
 
@@ -49,7 +71,7 @@ export async function createShareLink(
     revalidatePath('/dashboard/shared-schemas');
     return link;
   } catch (error) {
-    console.log(error);
+    return false;
   }
 }
 
