@@ -23,10 +23,12 @@ export default async function SharedSchemas({
   const session = await auth();
   if (!session?.user?.id) return redirect('sign-in');
 
-  // @ts-ignore
   const {
+    // @ts-ignore
     links: schemas,
+    // @ts-ignore
     totalPages,
+    // @ts-ignore
     currentPage
   } = await fetchSharedLinks(session?.user?.id, Number(page));
 
