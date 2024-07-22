@@ -129,3 +129,29 @@ export async function fetchTablesInSchema(schemaId: string) {
     await prisma.$disconnect();
   }
 }
+
+export async function checkIfCurrentUserIsSchemaOwner(schemaId: string) {
+  try {
+    const session = await auth();
+
+    const schema = await prisma.schema.findUnique({
+      where: {
+        id: schemaId
+      },
+      include: {
+        user: true
+      }
+    });
+
+    if (!schema) return false;
+
+    const schemaUser = schema.user.id;
+    const sessionUser = session?.user?.id;
+
+    if (schemaUser !== sessionUser) return false;
+
+    return true;
+  } catch (error) {
+    console.log(error);
+  }
+}

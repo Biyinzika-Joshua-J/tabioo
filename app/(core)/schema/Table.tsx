@@ -102,7 +102,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
         </Menu>
       )}
       {shared.canEdit === false && (
-        <div className="bg-[#ddd] font-bold text-xl  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+        <div className="bg-primary text-accent font-bold text-xl  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
           {name}
         </div>
       )}
@@ -140,7 +140,9 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                       inputStyles="bg-primary text-left text-lg"
                     />
                   )}
-                  {shared.canEdit === false && <span className="px-4 text-lg">{row.field}</span>}
+                  {shared.canEdit === false && (
+                    <span className="text-lg text-left">{row.field}</span>
+                  )}
 
                   {!shared.shared && (
                     <Editable

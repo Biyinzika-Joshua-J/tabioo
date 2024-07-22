@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactFlow, {
   MiniMap,
   Controls,
@@ -26,6 +26,10 @@ import { updateTablePosition as changeTablePosition } from '@/actions/schema/tab
 import { useSearchParams } from 'next/navigation';
 import { retreiveSharedLinkDetails, updateViewCount } from '@/actions/schema/share';
 import { updateSharedStatus } from '@/lib/state/features/sharedSlice';
+import InvalidLink from './InvalidLink';
+import { useSession } from 'next-auth/react';
+import { checkIfCurrentUserIsSchemaOwner } from '@/actions/schema/schema';
+import CantViewSchema from './CantViewSchema';
 
 const nodeTypes = {
   table: Table
@@ -35,6 +39,10 @@ function SchemaCanvas() {
   const searchParams = useSearchParams();
   const schemaId = searchParams.get('id') ?? '';
   const shared = searchParams.get('shared') ?? '';
+  const { status: authStatus } = useSession();
+
+  const [isValidShareLink, setIsValidShareLink] = useState(true);
+  const [hasPermissionToViewSchema, setHasPermissionToViewSchema] = useState(true);
 
   // @ts-ignore
   const sharedState: any = useAppSelector<ProviderState>((state) => state.shared);
@@ -83,34 +91,69 @@ function SchemaCanvas() {
           dispatch(updateSharedStatus({ shared: true, canEdit: true }));
         } else if (link?.canEdit === false) {
           dispatch(updateSharedStatus({ shared: true, canEdit: false }));
+        } else if (link === null) {
+          console.log(link);
+          setIsValidShareLink(false);
         }
       }
     }
     updateViews();
   }, [dispatch, shared]);
 
+  useEffect(() => {
+    async function checkIfUserHasPermissionToViewSchema() {
+      if (schemaId && !shared) {
+        if (authStatus === 'unauthenticated') {
+          setHasPermissionToViewSchema(false);
+          return;
+        }
+
+        // if they're authenticated - check if this schema belongs to them
+        const canView = await checkIfCurrentUserIsSchemaOwner(schemaId);
+
+        if (canView) {
+          setHasPermissionToViewSchema(true);
+        } else {
+          setHasPermissionToViewSchema(false);
+        }
+      }
+    }
+    checkIfUserHasPermissionToViewSchema();
+  }, [authStatus, schemaId, shared]);
+
   const onConnect = useCallback(
     (params: any) => setEdges((eds) => addEdge(params, eds)),
     [setEdges]
   );
 
-  return (
-    <div className="h-screen w-screen relative" ref={reactFlowWrapper}>
-      <Toolbar />
+  if (isValidShareLink === false) {
+    // when the share link is invalid
+    return <InvalidLink />;
+  }
+  if (hasPermissionToViewSchema === false) {
+    // when the share link is invalid
+    return <CantViewSchema />;
+  }
 
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        nodeTypes={nodeTypes}
-        onNodeDragStop={handleNodeDragStop}
-      >
-        <Controls />
-        <Background color="#ccc" variant={BackgroundVariant.Lines} />
-      </ReactFlow>
-    </div>
+  return (
+    <>
+      <div className="h-screen w-screen relative" ref={reactFlowWrapper}>
+        <Toolbar />
+
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onConnect={onConnect}
+          nodeTypes={nodeTypes}
+          onNodeDragStop={handleNodeDragStop}
+        >
+          <Controls />
+          <Background color="#ccc" variant={BackgroundVariant.Lines} />
+        </ReactFlow>
+      </div>
+    </>
   );
 }
 

@@ -39,6 +39,12 @@ export default async function DashboardPage({
           <SchemaCardSkeleton />
           <SchemaCardSkeleton />
           <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
         </div>
       </ScrollArea>
     );

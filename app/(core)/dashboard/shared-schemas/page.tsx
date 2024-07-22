@@ -42,6 +42,12 @@ export default async function SharedSchemas({
           <SchemaCardSkeleton />
           <SchemaCardSkeleton />
           <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
+          <SchemaCardSkeleton />
         </div>
       </ScrollArea>
     );
