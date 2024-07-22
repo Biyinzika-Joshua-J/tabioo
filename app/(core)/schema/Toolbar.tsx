@@ -8,6 +8,8 @@ import { useAppDispatch } from '@/lib/state/hooks';
 import { deleteAllTables } from '@/lib/state/features/tablesSlice';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { deleteAllTables as deleteAllSchemaTables } from '@/actions/schema/table';
 
 const toolbarIcons = [
   {
@@ -44,6 +46,9 @@ const toolbarIcons = [
 
 const Toolbar = () => {
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
+
+  const schemaId = searchParams.get('id') ?? '';
 
   return (
     <div className="bg-primary z-50 text-white px-4 py-2 rounded-full absolute top-4 left-1/2 -translate-x-1/2">
@@ -72,7 +77,12 @@ const Toolbar = () => {
 
         <div className="">
           <Button
-            onClick={() => dispatch(deleteAllTables())}
+            onClick={() => {
+              if (schemaId) {
+                deleteAllSchemaTables(schemaId);
+              }
+              dispatch(deleteAllTables());
+            }}
             className="rounded-full flex flex-col items-center"
           >
             <span>

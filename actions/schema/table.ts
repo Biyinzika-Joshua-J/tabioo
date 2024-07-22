@@ -95,8 +95,13 @@ export async function createNewTable(schemaId: string, newTableData: TableT, tab
   }
 }
 
-export async function deleteAllTables() {
+export async function deleteAllTables(schemaId: string) {
   try {
+    await prisma.table.deleteMany({
+      where: {
+        schemaId
+      }
+    });
   } catch (error) {
     console.log(error);
   }
