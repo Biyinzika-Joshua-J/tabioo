@@ -18,6 +18,8 @@ import { createNewTable as addNewTable } from '@/actions/schema/table';
 import { useSearchParams } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
+const getRandomPosition = () => Math.floor(Math.random() * 500) + 1;
+
 const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
   const searchParams = useSearchParams();
 
@@ -36,7 +38,7 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
     const tableId = uuidv4();
     const newTable: TableT = {
       id: tableId,
-      position: { x: 0, y: 0 },
+      position: { x: getRandomPosition(), y: getRandomPosition() },
       data: {
         id: tableId,
         name: name,
