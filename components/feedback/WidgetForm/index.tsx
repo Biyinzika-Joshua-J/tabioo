@@ -6,6 +6,8 @@ import { useState } from 'react';
 import { FeedbackTypeStep } from './Steps/FeedbackTypeStep';
 import { FeedbackContentStep } from './Steps/FeedbackContentStep';
 import { FeedbackSuccessStep } from './Steps/FeedbackSuccessStep';
+import { Button } from '@/components/ui/button';
+import { Bug, Lightbulb, MessageSquareMore } from 'lucide-react';
 
 export const feedbackTypes = {
   BUG: {
@@ -13,21 +15,24 @@ export const feedbackTypes = {
     image: {
       source: bugImageUrl,
       alt: 'A purple caterpillar image'
-    }
+    },
+    icon: <Bug />
   },
   IDEA: {
     title: 'Idea',
     image: {
       source: ideaImageUrl,
       alt: 'A Lamp image'
-    }
+    },
+    icon: <Lightbulb />
   },
   OTHER: {
     title: 'Other',
     image: {
       source: thoughtImageUrl,
       alt: 'A thought balloon image'
-    }
+    },
+    icon: <MessageSquareMore />
   }
 };
 export type FeedbackType = keyof typeof feedbackTypes;
@@ -39,7 +44,7 @@ export function WidgetForm() {
     setFeedbackType(null); //restart the form
   }
   return (
-    <div className="bg-zinc-900 p-4 relative rounded-2xl mb-4 flex flex-col items-center shadow-lg w-[calc(100vw-2rem)] md:w-auto">
+    <div className="bg-primary p-4 relative rounded-2xl mb-4 flex flex-col items-center shadow-lg w-[calc(100vw-2rem)] md:w-auto">
       {feedbackSent ? (
         <FeedbackSuccessStep onFeedbackRestartRequest={handleRestartFeedback} />
       ) : (
@@ -56,12 +61,6 @@ export function WidgetForm() {
           )}
         </>
       )}
-      <footer className="text-xs text-neutral-400">
-        Built with 💜 by{' '}
-        <a className="underline underline-offset-2" href="https://github.com/binaryleo">
-          Binaryleo
-        </a>
-      </footer>
     </div>
   );
 }

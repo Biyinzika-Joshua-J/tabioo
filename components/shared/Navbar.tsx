@@ -12,7 +12,7 @@ import { useSession, signOut } from 'next-auth/react';
 export default function Navbar() {
   const session = useSession();
 
-  console.log(session);
+  //  console.log(session);
 
   const [top, setTop] = useState<boolean>(true);
 

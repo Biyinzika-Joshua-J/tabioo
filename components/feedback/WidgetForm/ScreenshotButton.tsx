@@ -42,7 +42,7 @@ export function ScreenshotButton({ screenshot, onScreenshotTook }: ScreenshotBut
          focus:ring-offset-2 focus:ring-offset-zinc-900 focus:ring-brand-500"
       onClick={handleTakeScreenshot}
     >
-      {isTakenScreenshot ? <Loading /> : <Camera weight="bold" w-6 h-6 />}
+      {isTakenScreenshot ? <Loading /> : <Camera color="#fff" weight="bold" w-6 h-6 />}
     </button>
   );
 }

@@ -149,7 +149,7 @@ const tablesSlice = createSlice({
           // Update source and target rows
           // sourceRow.hasSourceHandle = true;
           targetRow.hasTargetHandle = true;
-          console.log('Target row updated:', JSON.stringify(targetRow));
+          // console.log('Target row updated:', JSON.stringify(targetRow));
         } else {
           console.warn('Source row or target row not found');
         }
