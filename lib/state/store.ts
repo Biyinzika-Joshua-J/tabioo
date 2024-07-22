@@ -3,6 +3,7 @@ import userSlice from './features/userSlice';
 import tablesSlice from './features/tablesSlice';
 import edgesSlice from './features/edgesSlice';
 import sharedSlice from './features/sharedSlice';
+import canvasSlice from './features/canvasSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -10,7 +11,8 @@ export const makeStore = () => {
       user: userSlice,
       tables: tablesSlice,
       edges: edgesSlice,
-      shared: sharedSlice
+      shared: sharedSlice,
+      canvas: canvasSlice
     }
   });
 };
