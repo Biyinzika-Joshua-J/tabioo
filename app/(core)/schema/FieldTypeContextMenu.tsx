@@ -23,9 +23,18 @@ interface Props {
   classes?: string;
   rowId: string;
   name: string;
+  currentTableRows: number;
 }
 
-const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId, name }: Props) => {
+const FieldTypeContextMenu = ({
+  children,
+  tableId,
+  rowIdx,
+  classes,
+  rowId,
+  name,
+  currentTableRows
+}: Props) => {
   const searchParams = useSearchParams();
   const schemaId = searchParams.get('id') ?? '';
 
@@ -50,7 +59,11 @@ const FieldTypeContextMenu = ({ children, tableId, rowIdx, classes, rowId, name 
           <ContextMenuItem onClick={deleteRowHandler}>Delete Field</ContextMenuItem>
 
           <div>
-            <AddForeignKeyDialog tableId={tableId} rowId={rowId} />
+            <AddForeignKeyDialog
+              tableId={tableId}
+              rowId={rowId}
+              currentTableRows={currentTableRows}
+            />
           </div>
 
           <div>

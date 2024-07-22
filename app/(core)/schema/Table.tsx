@@ -168,6 +168,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                       rowIdx={idx}
                       rowId={row.rowId}
                       name={name}
+                      currentTableRows={currentTableRows}
                     >
                       {row.type}
                     </FieldTypeContextMenu>
@@ -181,6 +182,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                       rowIdx={idx}
                       rowId={row.rowId}
                       name={name}
+                      currentTableRows={currentTableRows}
                     >
                       {row.type}
                     </FieldTypeContextMenu>

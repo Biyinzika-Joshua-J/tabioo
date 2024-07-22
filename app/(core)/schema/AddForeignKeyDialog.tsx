@@ -29,9 +29,10 @@ import { addFERowToTable, addRowToTable } from '@/actions/schema/table';
 interface Props {
   tableId: string;
   rowId: string;
+  currentTableRows: number;
 }
 
-const AddForeignKeyDialog = ({ tableId, rowId }: Props) => {
+const AddForeignKeyDialog = ({ tableId, rowId, currentTableRows }: Props) => {
   const searchParams = useSearchParams();
   const schemaId = searchParams.get('id') ?? '';
 
@@ -44,7 +45,7 @@ const AddForeignKeyDialog = ({ tableId, rowId }: Props) => {
   const [open, setOpen] = useState(false);
 
   // @ts-ignore
-  const { tables } = useAppSelector<ProviderState>((state) => state.tables);
+  // const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
   /*
       - unique id of the edge // - will be, sourcetableid-targettableid
@@ -81,7 +82,8 @@ const AddForeignKeyDialog = ({ tableId, rowId }: Props) => {
         sourceId: `source-${uuidv4()}`,
         targetId: `target-${uuidv4()}`,
         hasSourceHandle: true,
-        hasTargetHandle: false
+        hasTargetHandle: false,
+        rowNumber: currentTableRows + 1
       };
       dispatch(addRow({ tableId, newRow }));
 
