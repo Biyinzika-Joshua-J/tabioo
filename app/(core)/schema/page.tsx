@@ -16,10 +16,6 @@ const SchemaCreatePage = ({
 }) => {
   const schemaId = searchParams['id'] ?? '';
 
-  // Once we have the ID, we want to fetch some data...
-  //
-
-  // Add the tables and edges data to the redux store
   const dispatch = useAppDispatch();
 
   useEffect(() => {

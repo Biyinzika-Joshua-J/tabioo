@@ -144,13 +144,14 @@ const AddForeignKeyDialog = ({ tableId, rowId }: Props) => {
         </DialogHeader>
         <DialogFooter>
           <Button
+            disabled={targetTableContents.targetTableId === null && true}
             className="w-full"
             onClick={() => {
               setOpen(false);
               addForeignKeyHandler();
             }}
           >
-            Save
+            Add foreign key
           </Button>
         </DialogFooter>
       </DialogContent>

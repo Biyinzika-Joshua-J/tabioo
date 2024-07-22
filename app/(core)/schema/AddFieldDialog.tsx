@@ -74,6 +74,7 @@ const AddFieldDialog = ({ tableId }: Props) => {
         </DialogHeader>
         <DialogFooter>
           <Button
+            disabled={fieldName.length === 0 || fieldType.length === 0}
             className="w-full"
             onClick={() => {
               setOpen(false);
@@ -89,7 +90,7 @@ const AddFieldDialog = ({ tableId }: Props) => {
               });
             }}
           >
-            Save
+            Add field
           </Button>
         </DialogFooter>
       </DialogContent>
