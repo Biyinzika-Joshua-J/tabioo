@@ -18,7 +18,7 @@ import { createNewTable as addNewTable } from '@/actions/schema/table';
 import { useSearchParams } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
-const getRandomPosition = () => Math.floor(Math.random() * 500) + 1;
+const getRandomPosition = () => Math.floor(Math.random() * 300) + 1;
 
 const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
   const searchParams = useSearchParams();
