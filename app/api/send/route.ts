@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     const { data, error } = await resend.emails.send({
       from: 'Joshua <josh@tabioo.com>',
       to: ['joshuabiyinzika22@gmail.com'],
-      subject: 'Hello world',
+      subject: 'Tabioo feedback',
       html: email,
       attachments: [
         {
