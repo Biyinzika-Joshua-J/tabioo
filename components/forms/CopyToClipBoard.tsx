@@ -45,7 +45,7 @@ const CopyToClipBoard = ({ text }: Props) => {
           <button
             data-tip
             data-for="tooltip-website-url"
-            className="flex-shrink-0 z-10 inline-flex items-center py-3 px-4 text-sm font-medium text-center text-white bg-primary rounded-e-lg hover:bg-gray-500 focus:ring-4 focus:outline-none focus:ring-gray-300 dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800 border border-gray-700"
+            className="flex-shrink-0  inline-flex items-center py-3 px-4 text-sm font-medium text-center text-white bg-primary rounded-e-lg hover:bg-gray-500 focus:ring-4 focus:outline-none focus:ring-gray-300 dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800 border border-gray-700"
             type="button"
           >
             <span id="default-icon" className={!copied ? 'block' : 'hidden'}>

@@ -1,12 +1,13 @@
 'use client';
 import React from 'react';
-import { CirclePlus, CircleX, Save, ArrowRightFromLine, Share } from 'lucide-react';
+import { CirclePlus, CircleX, Save, ArrowRightFromLine, Share, BookOpen } from 'lucide-react';
 import AddTableDialog from './AddTableDialog';
 import ExportDialog from './ExportDialog';
 import { Button } from '@/components/ui/button';
 import { useAppDispatch } from '@/lib/state/hooks';
 import { deleteAllTables } from '@/lib/state/features/tablesSlice';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import Link from 'next/link';
 
 const toolbarIcons = [
   {
@@ -45,43 +46,41 @@ const Toolbar = () => {
   const dispatch = useAppDispatch();
 
   return (
-    <div className="bg-[#6B50FF] z-50 text-white px-4 py-2 rounded-full absolute top-4 left-1/2 -translate-x-1/2">
-      <div className="flex items-center space-x-6">
-        {toolbarIcons.map((toolbarItem, idx) => (
-          <div key={`key-${idx}`}>
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger>
-                  {toolbarItem.type === 'add-table' && (
-                    <AddTableDialog>{toolbarItem.icon}</AddTableDialog>
-                  )}
-                  {toolbarItem.type === 'clear-tables' && (
-                    <Button onClick={() => dispatch(deleteAllTables())} className="rounded-full">
-                      {toolbarItem.icon}
-                    </Button>
-                  )}
-                  {toolbarItem.type === 'save-schema' && (
-                    <Button onClick={() => {}} className="rounded-full">
-                      {toolbarItem.icon}
-                    </Button>
-                  )}
-                  {toolbarItem.type === 'share-schema' && (
-                    <Button onClick={() => {}} className="rounded-full">
-                      {toolbarItem.icon}
-                    </Button>
-                  )}
+    <div className="bg-primary z-50 text-white px-4 py-2 rounded-full absolute top-4 left-1/2 -translate-x-1/2">
+      <div className="flex items-center space-x-2">
+        <div className="">
+          <Button asChild className="rounded-full">
+            <Link
+              href={'/how-to-create-a-schema'}
+              target="_blank"
+              className="flex flex-col items-center"
+            >
+              <span>
+                <BookOpen />
+              </span>
+              <span>How to create a schema?</span>
+            </Link>
+          </Button>
+        </div>
 
-                  {toolbarItem.type === 'export-schema' && (
-                    <ExportDialog> {toolbarItem.icon}</ExportDialog>
-                  )}
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{toolbarItem.tooltip}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          </div>
-        ))}
+        <div className="">
+          <AddTableDialog>
+            <CirclePlus />
+            <span>Add table</span>
+          </AddTableDialog>
+        </div>
+
+        <div className="">
+          <Button
+            onClick={() => dispatch(deleteAllTables())}
+            className="rounded-full flex flex-col items-center"
+          >
+            <span>
+              <CircleX />
+            </span>
+            <span> Delete all tables</span>
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -66,7 +66,9 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>{children}</DialogTrigger>
+      <DialogTrigger className="text-sm font-semibold flex flex-col items-center">
+        {children}
+      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Create table</DialogTitle>
@@ -75,6 +77,7 @@ const AddTableDialog = ({ children }: { children: React.ReactNode }) => {
               <Input
                 placeholder="Table name"
                 value={tableName}
+                className="no-focus"
                 onChange={(e) => {
                   setTableName(e.target.value);
                 }}

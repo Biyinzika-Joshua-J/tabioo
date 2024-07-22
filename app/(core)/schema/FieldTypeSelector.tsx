@@ -14,10 +14,10 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 const FieldTypeSelector = ({ setFieldType }: { setFieldType: (type: string) => void }) => {
   return (
     <Select onValueChange={(value) => setFieldType(value)}>
-      <SelectTrigger className="w-full">
+      <SelectTrigger className="w-full no-focus focus:ring-0 ">
         <SelectValue placeholder="Field type" />
       </SelectTrigger>
-      <SelectContent position="item-aligned">
+      <SelectContent position="item-aligned" className="no-focus">
         <ScrollArea className="h-72">
           <SelectGroup>
             <SelectLabel>Numeric Data Types</SelectLabel>

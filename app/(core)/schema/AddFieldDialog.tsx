@@ -73,6 +73,7 @@ const AddFieldDialog = ({ tableId, currentTableRows }: Props) => {
                 placeholder="Field name"
                 value={fieldName}
                 onChange={(e) => setFieldName(e.target.value)}
+                className="no-focus"
               />
             </div>
 

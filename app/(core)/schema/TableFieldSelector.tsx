@@ -37,7 +37,7 @@ const TableFieldSelector = ({ tableId, setTargetTableContents }: Props) => {
   };
   return (
     <Select onValueChange={fieldSelectedHandler}>
-      <SelectTrigger className="w-full">
+      <SelectTrigger className="w-full focus:ring-0 no-focus">
         <SelectValue placeholder="Select Table to reference" />
       </SelectTrigger>
       <SelectContent position="item-aligned">
