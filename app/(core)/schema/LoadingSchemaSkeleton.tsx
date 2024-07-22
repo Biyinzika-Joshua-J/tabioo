@@ -33,6 +33,27 @@ const LoadingSchema = () => {
           <Skeleton className="w-[300px] h-[200px] rounded-xl" />
           <Skeleton className="w-[300px] h-[200px] rounded-xl" />
           <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
+          <Skeleton className="w-[300px] h-[200px] rounded-xl" />
         </div>
       </div>
     </ScrollArea>
