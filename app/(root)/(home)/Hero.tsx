@@ -9,6 +9,7 @@ import Avatar06 from '@/public/images/avatar-06.jpg';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import HeroImage from '@/public/assets/hero-image.png';
+import Demo from './Demo';
 
 export default function HeroHome() {
   return (
@@ -25,26 +26,29 @@ export default function HeroHome() {
               data-aos="zoom-y-out"
               data-aos-delay={150}
             >
-              Database schema design <br className="max-lg:hidden" />
-              without the sweat
+              Effortless Database <br /> Schema Design, No Sweat!
             </h1>
             <div className="mx-auto max-w-3xl">
               <p className="mb-8 text-lg text-gray-700" data-aos="zoom-y-out" data-aos-delay={300}>
-                Simple is a modern website builder powered by AI that changes how companies create
-                user interfaces together.
+                Designing database schemas has never been easier. With Tabioo, you can effortlessly
+                create, visualize, and share your database structures with teammates, making
+                collaboration smoother than ever.
               </p>
               <div className="relative before:absolute before:inset-0 before:border-y before:[border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1]">
                 <div
-                  className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center space-x-4"
+                  className="mx-auto py-2 max-w-xs sm:flex sm:max-w-none sm:justify-center space-x-4"
                   data-aos="zoom-y-out"
                   data-aos-delay={450}
                 >
-                  <Button variant={'outline'} asChild className="z-50">
-                    <Link href="/dashboard">Get started</Link>
-                  </Button>
-                  <Button asChild className="z-50">
-                    <Link href="/">Watch demo</Link>
-                  </Button>
+                  <div className="flex flex-col ">
+                    <Button variant={'outline'} asChild className="z-50">
+                      <Link target="_blank" href="/schema">
+                        Create schema
+                      </Link>
+                    </Button>
+                    <span className="text-[12px] font-semibold">*No login required</span>
+                  </div>
+                  <Demo />
                 </div>
               </div>
             </div>
@@ -65,6 +69,7 @@ export default function HeroHome() {
                   alt="Hero image showing a schema"
                   height={1000}
                   width={1000}
+                  className="rounded-xl"
                 />
               </div>
             </div>
