@@ -13,7 +13,6 @@ import {
   deleteRow
 } from '@/lib/state/features/tablesSlice';
 import { ProviderState } from '@/lib/state/types';
-import InlineEditableInput from '@/components/inputs/InlineEditableInput';
 import Editable from '@/components/inputs/InlineEditableInput';
 import Menu from '@/components/context-menu/ContextMenu';
 import FieldTypeChangeDialog from './FieldTypeChangeDialog';
@@ -46,10 +45,14 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
   // @ts-ignore
   const { tables } = useAppSelector<ProviderState>((state) => state.tables);
 
+  const currentTable = tables.find((table: any) => table.id === id);
+
+  const currentTableRows = currentTable?.data?.rows?.length;
+
   // @ts-ignore
   const shared: any = useAppSelector<ProviderState>((state) => state.shared);
 
-  console.log(shared);
+  // console.log(shared);
 
   const dispatch = useAppDispatch();
 
@@ -88,28 +91,30 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
     >
       {shared.canEdit && (
         <Menu menuItems={tableContextMenu}>
-          <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+          <div className="bg-[#ddd] flex justify-center bg-primary text-accent py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
             <Editable
               initialText={name}
               saveFunc={(text: string) => changeTableNameHandler(id, text)}
-              textStyles={'font-bold cursor-text'}
+              textStyles={'font-bold cursor-text text-xl'}
+              inputStyles="bg-primary text-center text-xl"
             />
           </div>
         </Menu>
       )}
       {shared.canEdit === false && (
-        <div className="bg-[#ddd] font-bold  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+        <div className="bg-[#ddd] font-bold text-xl  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
           {name}
         </div>
       )}
 
       {!shared.shared && (
         <Menu menuItems={tableContextMenu}>
-          <div className="bg-[#ddd]  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
+          <div className="bg-primary text-accent flex justify-center  py-2 px-4 text-center border-black border-t-[1px] border-l-[1px] border-r-[1px]">
             <Editable
               initialText={name}
               saveFunc={(text: string) => changeTableNameHandler(id, text)}
-              textStyles={'font-bold cursor-text'}
+              textStyles={'font-bold cursor-text text-xl'}
+              inputStyles="bg-primary text-center text-xl"
             />
           </div>
         </Menu>
@@ -119,28 +124,30 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
           {/* <Handle type="target" position={Position.Right} style={{ background: '#A9A9A9' }} /> */}
           <thead className="border-black border-[1px]">
             <tr>
-              <th className="border-black border-r-[1px]">Field</th>
-              <th>Type</th>
+              <th className="border-black border-r-[1px] text-left px-4 py-[4px]">Field</th>
+              <th className="text-left px-4 py-[4px]">Type</th>
             </tr>
           </thead>
           <tbody className="w-full">
             {rows.map((row, idx) => (
-              <tr className="border-black border-[1px]" key={`${row.rowId}`}>
+              <tr className="border-black  border-[1px]" key={`${row.rowId}`}>
                 <td className="relative font-medium px-4 py-[4px] border-black border-r-[1px] ">
                   {shared.canEdit && (
                     <Editable
                       initialText={row.field}
                       saveFunc={(text: string) => changeTableFieldNameHandler(row.rowId, text)}
-                      textStyles={'font-medium cursor-text'}
+                      textStyles={'font-medium cursor-text text-lg'}
+                      inputStyles="bg-primary text-left text-lg"
                     />
                   )}
-                  {shared.canEdit === false && <span className="px-4">{row.field}</span>}
+                  {shared.canEdit === false && <span className="px-4 text-lg">{row.field}</span>}
 
                   {!shared.shared && (
                     <Editable
                       initialText={row.field}
                       saveFunc={(text: string) => changeTableFieldNameHandler(row.rowId, text)}
-                      textStyles={'font-medium cursor-text'}
+                      textStyles={'font-medium cursor-text text-lg'}
+                      inputStyles="text-left text-lg"
                     />
                   )}
 
@@ -156,7 +163,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                 <td className=" font-medium relative">
                   {shared.canEdit && (
                     <FieldTypeContextMenu
-                      classes="px-4"
+                      classes="px-4 text-lg"
                       tableId={id}
                       rowIdx={idx}
                       rowId={row.rowId}
@@ -165,7 +172,7 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
                       {row.type}
                     </FieldTypeContextMenu>
                   )}
-                  {shared.canEdit === false && <span className="px-4">{row.type}</span>}
+                  {shared.canEdit === false && <span className="px-4 text-lg">{row.type}</span>}
 
                   {!shared.shared && (
                     <FieldTypeContextMenu
@@ -193,8 +200,8 @@ const Table = ({ data: { name, rows, id } }: NodeProps<Props>) => {
           </tbody>
         </table>
 
-        {shared.canEdit && <AddFieldDialog tableId={id} />}
-        {!shared.shared && <AddFieldDialog tableId={id} />}
+        {shared.canEdit && <AddFieldDialog tableId={id} currentTableRows={currentTableRows} />}
+        {!shared.shared && <AddFieldDialog tableId={id} currentTableRows={currentTableRows} />}
       </div>
     </div>
   );

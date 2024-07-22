@@ -169,6 +169,7 @@ type Row = {
   rowId: string;
   sourceId: string;
   targetId: string;
+  rowNumber: number;
 };
 
 /*

@@ -103,6 +103,7 @@ const tablesSlice = createSlice({
           targetId: string;
           hasTargetHandle: boolean;
           hasSourceHandle: boolean;
+          rowNumber: number;
         };
       }>
     ) => {

@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Row" ADD COLUMN     "rowNumber" INTEGER NOT NULL DEFAULT 1;

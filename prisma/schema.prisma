@@ -110,6 +110,7 @@ model Row {
   id String @id @default(cuid())
   field String
   type String
+  rowNumber Int @default(1)
   sourceId String @default(cuid())
   targetId String @default(cuid())
   tableId String

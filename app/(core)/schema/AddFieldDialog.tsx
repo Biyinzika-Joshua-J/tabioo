@@ -21,9 +21,10 @@ import { useSearchParams } from 'next/navigation';
 
 interface Props {
   tableId: string;
+  currentTableRows: number;
 }
 
-const AddFieldDialog = ({ tableId }: Props) => {
+const AddFieldDialog = ({ tableId, currentTableRows }: Props) => {
   const [fieldName, setFieldName] = useState('');
   const [fieldType, setFieldType] = useState('');
   const [open, setOpen] = useState(false);
@@ -43,12 +44,20 @@ const AddFieldDialog = ({ tableId }: Props) => {
       targetId: string;
       hasTargetHandle: boolean;
       hasSourceHandle: boolean;
+      rowNumber: number;
     }
   ) => {
     dispatch(addRow({ tableId, newRow }));
-    const { field, rowId, sourceId, targetId, type } = newRow;
+    const { field, rowId, sourceId, targetId, type, rowNumber } = newRow;
     if (schemaId) {
-      const res = updateTableWithNewRow(tableId, { field, type, sourceId, targetId, rowId });
+      const res = updateTableWithNewRow(tableId, {
+        field,
+        type,
+        sourceId,
+        targetId,
+        rowId,
+        rowNumber
+      });
     }
   };
 
@@ -86,7 +95,8 @@ const AddFieldDialog = ({ tableId }: Props) => {
                 sourceId: `source-${uuidv4()}`,
                 targetId: `target-${uuidv4()}`,
                 hasSourceHandle: false,
-                hasTargetHandle: false
+                hasTargetHandle: false,
+                rowNumber: currentTableRows + 1
               });
             }}
           >

@@ -106,15 +106,18 @@ export async function fetchTablesInSchema(schemaId: string) {
       data: {
         id: table.id,
         name: table.name,
-        rows: table.row.map((row) => ({
-          field: row.field,
-          type: row.type,
-          rowId: row.id,
-          sourceId: row.sourceId,
-          targetId: row.targetId,
-          hasTargetHandle: row.hasTargetHandle,
-          hasSourceHandle: row.hasSourceHandle
-        }))
+        rows: table.row
+          .map((row) => ({
+            field: row.field,
+            type: row.type,
+            rowId: row.id,
+            sourceId: row.sourceId,
+            targetId: row.targetId,
+            hasTargetHandle: row.hasTargetHandle,
+            hasSourceHandle: row.hasSourceHandle,
+            rowNumber: row.rowNumber
+          }))
+          .sort((a, b) => a.rowNumber - b.rowNumber)
       },
       type: table.type
     }));

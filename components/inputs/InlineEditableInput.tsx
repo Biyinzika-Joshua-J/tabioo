@@ -66,11 +66,13 @@ const InlineEditableInput = ({
 const Editable = ({
   initialText,
   saveFunc,
-  textStyles
+  textStyles,
+  inputStyles
 }: {
   initialText: string;
   textStyles?: string;
   saveFunc: any;
+  inputStyles?: string;
 }) => {
   const [text, setText] = useState(initialText);
   const inputRef = useRef(null);
@@ -90,7 +92,8 @@ const Editable = ({
         placeholder="Edit"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="font-bold "
+        style={{ paddingTop: '0px', paddingBottom: '0px' }}
+        className={`font-bold w-[100px] h-auto  ${inputStyles} outline-none no-focus px-0 !pt-0 border-[0px] border-transparent transition duration-150 `}
       />
     </InlineEditableInput>
   );

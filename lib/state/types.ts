@@ -12,6 +12,7 @@ export type TableT = {
       targetId: string;
       hasSourceHandle: boolean;
       hasTargetHandle: boolean;
+      rowNumber: number;
     }[];
   };
   type: string;
