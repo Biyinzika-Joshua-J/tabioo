@@ -2,3 +2,11 @@
     stroke: black;
     stroke-width: 3px;
 }
+
+.react-flow__edge.selected path {
+    stroke: rgb(11, 11, 209) !important;
+}
+
+.react-flow__edge:hover path {
+    stroke: rgb(11, 11, 209) !important;
+}
