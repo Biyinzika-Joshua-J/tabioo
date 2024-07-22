@@ -23,6 +23,7 @@ jobs:
         AUTH_GOOGLE_SECRET : ${{secrets.AUTH_GOOGLE_SECRET}}
         AUTH_GITHUB_ID : ${{secrets.AUTH_GITHUB_ID}}
         AUTH_GITHUB_SECRET : ${{secrets.AUTH_GITHUB_SECRET}}
+        RESEND_API_KEY : ${{secrets.RESEND_API_KEY}}
 
     steps:
     - uses: actions/checkout@v4
@@ -44,6 +45,7 @@ jobs:
         echo "AUTH_GOOGLE_SECRET=${{ secrets.AUTH_GOOGLE_SECRET }}" >> .env
         echo "AUTH_GITHUB_ID=${{ secrets.AUTH_GITHUB_ID }}" >> .env
         echo "AUTH_GITHUB_SECRET=${{ secrets.AUTH_GITHUB_SECRET }}" >> .env
+        echo "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}" >> .env
     - name: Change to project directory and restart pm2
       run: |
         cd /home/joshua/tabioo-actions-runner/_work/tabioo/tabioo
