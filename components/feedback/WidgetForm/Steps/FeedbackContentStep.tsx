@@ -5,7 +5,6 @@ import { FeedbackType, feedbackTypes } from '..';
 import { CloseButton } from '../../CloseButton';
 import { Loading } from '../Loading';
 import { ScreenshotButton } from '../ScreenshotButton';
-import Image from 'next/image';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import axios from 'axios';
@@ -55,7 +54,7 @@ export function FeedbackContentStep({
         screenshot,
       });
     */
-    console.log('Sending feedback to api');
+    //  console.log('Sending feedback to api');
 
     setIsSendingFeedback(false);
     onFeedbackSent();
@@ -83,7 +82,7 @@ export function FeedbackContentStep({
         placeholder-accent text-accent border-zinc-400 bg-transparent rounded-md 
         focus:border-brand-500 focus:ring-brand-500 focus:ring-1  resize-none 
           scrollbar-thumb-zinc-700 scrollbar-track-transparent scrollbar-thin focus:outline-none"
-          placeholder="Tell in detail what is happening"
+          placeholder="Leave some feedback for Tabioo"
           onChange={(e) => setComment(e.target.value)}
         />
         <footer className=" flex gap-2 mt-2">
