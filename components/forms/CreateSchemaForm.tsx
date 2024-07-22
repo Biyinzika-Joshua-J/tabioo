@@ -74,7 +74,11 @@ export function CreateSchemaForm() {
                 <FormItem>
                   <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input className="w-full" placeholder="Schema name" {...field} />
+                    <Input
+                      className="w-full no-focus focus:ring-0"
+                      placeholder="Schema name"
+                      {...field}
+                    />
                   </FormControl>
                   <FormDescription>Enter name of your schema</FormDescription>
                   <FormMessage />
@@ -108,7 +112,11 @@ export function CreateSchemaForm() {
               <FormItem>
                 <FormLabel>About</FormLabel>
                 <FormControl>
-                  <Textarea placeholder="About your schema..." {...field} />
+                  <Textarea
+                    className=" no-focus focus:ring-0"
+                    placeholder="About your schema..."
+                    {...field}
+                  />
                 </FormControl>
                 <FormDescription>Enter a few details about your schema</FormDescription>
                 <FormMessage />

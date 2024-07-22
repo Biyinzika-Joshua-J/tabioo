@@ -51,7 +51,7 @@ export function DashboardNav({ items, setOpen, isMobileNav = false }: DashboardN
                       }
                     }}
                   >
-                    <Icon className={`ml-3 size-5`} />
+                    {item.LucideIcon}
 
                     {isMobileNav || (!isMinimized && !isMobileNav) ? (
                       <span className="mr-2 truncate">{item.title}</span>

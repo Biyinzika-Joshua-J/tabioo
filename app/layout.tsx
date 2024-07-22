@@ -14,7 +14,30 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Tabioo',
-  description: 'A schema generation tool for non relational databases.'
+  description: 'A database schema design tool.',
+
+  openGraph: {
+    title: 'Tabioo',
+    description:
+      "Tabioo is a sleek, intuitive tool built to make database schema design a breeze. Whether you're a seasoned pro or just getting started, Tabioo is here to streamline your workflow and help you build robust, efficient schemas with ease.",
+    url: 'https://tabioo.com',
+    siteName: 'Tabioo',
+    images: [
+      {
+        url: '/assets/hero-image.png',
+        width: 800,
+        height: 600
+      },
+      {
+        url: '/assets/hero-image.png',
+        width: 1800,
+        height: 1600,
+        alt: 'My custom alt'
+      }
+    ],
+    locale: 'en_US',
+    type: 'website'
+  }
 };
 
 export default function RootLayout({

@@ -1,8 +1,14 @@
+import { Metadata } from 'next';
 import React from 'react';
+
+export const metadata: Metadata = {
+  title: 'Terms and conditions',
+  description: 'A database schema design tool.'
+};
 
 const TermsAndConditions = () => {
   return (
-    <div className="max-w-6xl mx-auto px-4 md:px-8 pt-10">
+    <div className="max-w-6xl mx-auto px-4 md:px-8 pt-32">
       <h1 className="text-center heading-1">Terms and Conditions</h1>
       <h2 className="heading-2">1. Introduction</h2>
       <p className="mb-8">

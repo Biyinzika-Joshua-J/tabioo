@@ -2,8 +2,9 @@
 import React, { useState } from 'react';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { cn } from '@/lib/utils';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, LogOut, Share } from 'lucide-react';
 import { useSidebar } from '@/hooks/useSidebar';
+import { Database } from 'lucide-react';
 
 type SidebarProps = {
   className?: string;
@@ -14,21 +15,24 @@ const navItems: any = [
     title: 'Schemas',
     href: '/dashboard',
     icon: 'dashboard',
-    label: 'Dashboard'
+    label: 'Dashboard',
+    LucideIcon: <Database height={16} />
   },
 
   {
     title: 'Shared schemas',
     href: '/dashboard/shared-schemas',
     icon: 'employee',
-    label: 'Shared schemas'
+    label: 'Shared schemas',
+    LucideIcon: <Share height={16} />
   },
 
   {
     title: 'Logout',
     href: '/',
     icon: 'login',
-    label: 'logout'
+    label: 'logout',
+    LucideIcon: <LogOut height={16} />
   }
 ];
 

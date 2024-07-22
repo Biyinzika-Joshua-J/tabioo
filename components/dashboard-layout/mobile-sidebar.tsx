@@ -2,7 +2,7 @@
 import { DashboardNav } from '@/components/dashboard-nav';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
-import { MenuIcon } from 'lucide-react';
+import { Database, LogOut, MenuIcon, Share } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -17,21 +17,24 @@ const navItems: any = [
     title: 'Schemas',
     href: '/dashboard',
     icon: 'dashboard',
-    label: 'Dashboard'
+    label: 'Dashboard',
+    LucideIcon: <Database height={16} />
   },
 
   {
     title: 'Shared schemas',
     href: '/dashboard/shared-schemas',
     icon: 'employee',
-    label: 'Shared schemas'
+    label: 'Shared schemas',
+    LucideIcon: <Share height={16} />
   },
 
   {
     title: 'Logout',
     href: '/',
     icon: 'login',
-    label: 'login'
+    label: 'logout',
+    LucideIcon: <LogOut height={16} />
   }
 ];
 
