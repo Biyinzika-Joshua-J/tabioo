@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     siteName: 'Tabioo',
     images: [
       {
-        url: '/assets/hero-image.png',
+        url: 'https://raw.githubusercontent.com/Biyinzika-Joshua-J/portfolio-assets/master/hero-image.png',
         width: 800,
         height: 600
       },
       {
-        url: '/assets/hero-image.png',
+        url: 'https://raw.githubusercontent.com/Biyinzika-Joshua-J/portfolio-assets/master/hero-image.png',
         width: 1800,
         height: 1600,
         alt: 'My custom alt'
