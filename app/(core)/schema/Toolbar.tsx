@@ -48,7 +48,7 @@ const Toolbar = () => {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
-  const { canEdit } = useAppSelector((state: any) => state.shared);
+  const { shared, canEdit } = useAppSelector((state: any) => state.shared);
 
   const schemaId = searchParams.get('id') ?? '';
 
@@ -95,9 +95,50 @@ const Toolbar = () => {
             </Button>
           </div>
         </div>
-      ) : (
+      ) : canEdit === false && shared ? (
         <div className="flex justify-center">
           <span className="text-accent">This is a view only schema</span>
+        </div>
+      ) : (
+        <div className="flex items-center space-x-2">
+          <div className="">
+            <Button asChild className="rounded-full">
+              <Link
+                href={'/how-to-create-a-schema'}
+                target="_blank"
+                className="flex flex-col items-center"
+              >
+                <span>
+                  <BookOpen />
+                </span>
+                <span>How to create a schema?</span>
+              </Link>
+            </Button>
+          </div>
+
+          <div className="">
+            <AddTableDialog>
+              <CirclePlus />
+              <span>Add table</span>
+            </AddTableDialog>
+          </div>
+
+          <div className="">
+            <Button
+              onClick={() => {
+                if (schemaId) {
+                  deleteAllSchemaTables(schemaId);
+                }
+                dispatch(deleteAllTables());
+              }}
+              className="rounded-full flex flex-col items-center"
+            >
+              <span>
+                <CircleX />
+              </span>
+              <span> Delete all tables</span>
+            </Button>
+          </div>
         </div>
       )}
     </div>
