@@ -1,12 +1,12 @@
 import { EmailTemplateProps, UserFeedback } from '@/components/email-templates/UserFeedback';
 import { NextRequest } from 'next/server';
-import { Resend } from 'resend';
+/* import { Resend } from 'resend';
 import { renderAsync } from '@react-email/render';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY); */
 
 export async function POST(request: NextRequest) {
-  try {
+  /*try {
     const { screenshot, comment, feedbackType } = await request.json();
 
     const email = `<html>
@@ -50,5 +50,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.log(error);
     return Response.json({ error }, { status: 500 });
-  }
+  } */
+
+  return Response.json({ msg: 'Hello world!' });
 }
